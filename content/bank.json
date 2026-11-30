@@ -59,57 +59,57 @@
     "id": "B15",
     "title": "Ask for a better rate",
     "message": "One phone call can lower a bill.\n\nTry: 'I've been a customer for a while and I'd like to stay. Could you check if there's a lower rate or retention offer available?'\n\nPolite, specific, one request. Worst case: no.\n\nSave this before your next bill. 👇\n\nFor educational purposes only. Not financial advice.\n\n#MoneyTips #Bills #PersonalFinance #USMoney",
-    "used": false,
-    "scheduled_at": null,
-    "post_id": null
+    "used": true,
+    "scheduled_at": "2026-12-12T12:15:00-05:00",
+    "post_id": "1541228159063639_122099341413566006"
   },
   {
     "id": "B16",
     "title": "Sinking funds",
     "message": "A sinking fund is savings for a known future expense.\n\nExamples: car repair, holiday gifts, annual insurance, school supplies.\n\nPick one. Divide the cost by the months until you need it. Save that amount each payday.\n\nNo surprises = no credit card.\n\nSave this. 👇 What's your next sinking fund?\n\nFor educational purposes only. Not financial advice.\n\n#SavingMoney #Budgeting #PersonalFinance #USMoney",
-    "used": false,
-    "scheduled_at": null,
-    "post_id": null
+    "used": true,
+    "scheduled_at": "2026-12-13T12:15:00-05:00",
+    "post_id": "1541228159063639_122099341437566006"
   },
   {
     "id": "B17",
     "title": "Zero-based budget",
     "message": "Zero-based budget doesn't mean spending everything.\n\nIt means every dollar has a job: needs, wants, savings, debt, giving.\n\nIncome minus outflow equals zero — on paper, not in your checking account.\n\nSave this template idea. 👇 Want a worked example?\n\nFor educational purposes only. Not financial advice.\n\n#ZeroBasedBudget #Budgeting #MoneyTips #USMoney",
-    "used": false,
-    "scheduled_at": null,
-    "post_id": null
+    "used": true,
+    "scheduled_at": "2026-12-14T12:15:00-05:00",
+    "post_id": "1541228159063639_122099341467566006"
   },
   {
     "id": "B18",
     "title": "Cash envelope idea",
     "message": "If you overspend in one category, try envelopes.\n\nSet a monthly amount for groceries, gas, and eating out. When the envelope is empty, you're done for the month.\n\nDigital version: separate savings accounts or a notes app with running totals.\n\nSave this. 👇 Which category needs an envelope?\n\nFor educational purposes only. Not financial advice.\n\n#CashEnvelope #Budgeting #SavingMoney #USMoney",
-    "used": false,
-    "scheduled_at": null,
-    "post_id": null
+    "used": true,
+    "scheduled_at": "2026-12-15T12:15:00-05:00",
+    "post_id": "1541228159063639_122099341491566006"
   },
   {
     "id": "B19",
     "title": "Automate the boring part",
     "message": "Willpower is unreliable. Automation isn't.\n\nSet up on payday:\n• auto-transfer to savings\n• autopay for minimums\n• auto-invest if that's your goal\n\nThen check in once a month instead of deciding every day.\n\nSave this. 👇 What would you automate first?\n\nFor educational purposes only. Not financial advice.\n\n#PersonalFinance #SavingMoney #Paycheck #USMoney",
-    "used": false,
-    "scheduled_at": null,
-    "post_id": null
+    "used": true,
+    "scheduled_at": "2026-12-16T12:15:00-05:00",
+    "post_id": "1541228159063639_122099341527566006"
   },
   {
     "id": "B20",
     "title": "Audit subscriptions again",
     "message": "Do this every 30 days, not once a year.\n\nOpen your last card statement. Circle every recurring charge. Ask three questions:\n• Did I use it this month?\n• Would I miss it?\n• Is there a cheaper plan?\n\nCancel one thing today.\n\nComment 'AUDIT' if you found one. 👇\n\nFor educational purposes only. Not financial advice.\n\n#Subscriptions #Budgeting #SavingMoney #USMoney",
-    "used": false,
-    "scheduled_at": null,
-    "post_id": null
+    "used": true,
+    "scheduled_at": "2026-12-17T12:15:00-05:00",
+    "post_id": "1541228159063639_122099341563566006"
   },
   {
     "id": "B21",
     "title": "Autopay safety net",
     "message": "Autopay prevents late fees — but it needs a safety net.\n\nKeep a minimum balance in checking, link a backup account, and turn on low-balance alerts.\n\nThen check statements once a month anyway.\n\nSave this. 👇 Do you use autopay?\n\nFor educational purposes only. Not financial advice.\n\n#Banking #CreditScore #PersonalFinance #USMoney",
-    "used": false,
-    "scheduled_at": null,
-    "post_id": null
+    "used": true,
+    "scheduled_at": "2026-12-18T12:15:00-05:00",
+    "post_id": "1541228159063639_122099341599566006"
   },
   {
     "id": "B22",
