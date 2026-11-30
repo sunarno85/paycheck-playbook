@@ -1,4 +1,4 @@
-name: Auto reply comments
+name: Comment draft queue
 
 on:
   schedule:
@@ -17,12 +17,12 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: '3.11'
-      - name: Balas komentar baru
+      - name: Kumpulkan draf balasan komentar
         env:
           PAGE_ID: ${{ secrets.PAGE_ID }}
           PAGE_ACCESS_TOKEN: ${{ secrets.PAGE_ACCESS_TOKEN }}
         run: python tool/auto_reply.py
-      - name: Simpan daftar komentar terbalas
+      - name: Simpan daftar komentar tercatat
         run: |
           git config user.name "paycheck-playbook-bot"
           git config user.email "bot@users.noreply.github.com"

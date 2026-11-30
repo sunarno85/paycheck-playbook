@@ -8,7 +8,7 @@ Tujuan: **mudah ditemukan** dan **ramai secara organik**. Tidak ada beli followe
 |---|---|---|
 | Konsistensi | 1 post teks/hari pukul 12:15 ET (jam makan siang AS) | Algoritma menyukai Page yang rutin |
 | Format video | 1 Reel/hari jam 16:00 UTC (12:00 ET / 09:00 PT) | Reel punya jangkauan organik terbesar; jam puncak AS |
-| Balasan cepat | `auto-reply.yml` tiap 6 jam, template aman, maks. 10/run | Komentar dibalas → sinyal interaksi naik |
+| Draf balasan | `auto-reply.yml` tiap 6 jam, template aman, maks. 10/run | Siap disalin manual; balas otomatis butuh App Review |
 | Discoverability Google | `publish-site.yml` → 135 artikel di GitHub Pages + sitemap | Page & konten muncul di pencarian, bukan hanya di Facebook |
 | Pengukuran | `weekly-insights.yml` tiap Senin 08:00 UTC | Lihat format mana yang menang, lalu sesuaikan |
 
@@ -50,7 +50,7 @@ Tidak ada tombol API untuk ini. 1 juta tayangan adalah hasil dari **ratusan Reel
 - Funnel yang diukur: **tayang → tahan 3 detik → tonton sampai akhir → share/save → follower baru**.
 - Rata-rata 10.000 tayangan/Reel × 100 Reel = 1 juta. Kita punya 34 skrip baru; saya akan terus menambah sebelum habis.
 - Jam tayang sudah digeser ke **12:00 ET / 09:00 PT** (16:00 UTC), bukan jam 05:00 ET seperti sebelumnya.
-- Setiap caption sekarang punya **CTA share**, dan setiap Reel mendapat **komentar pertama dari Page** untuk memicu diskusi.
+- Setiap caption sekarang punya **CTA share**. Komentar pertama dari Page tidak bisa dipost otomatis tanpa izin App Review, jadi drafnya disiapkan di `tool/replies_queue.md`.
 - Kalau retensi 3 detik < 30%, saya ganti hook-nya (tanpa mengubah isi). Kirim screenshot **Insights → Reels → Retention** bila perlu.
 - Istilah "1 juta" hanya realistis dalam berbulan-bulan dengan konten yang cocok. **Jangan** membeli view — itu melanggar Meta dan merusak jangkauan masa depan.
 

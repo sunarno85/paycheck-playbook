@@ -1,5 +1,10 @@
 #!/usr/bin/env python3
-"""Balas komentar baru di Page dengan template aman (tanpa nasihat finansial)."""
+"""Kumpulkan komentar baru menjadi draf balasan (tanpa memposting).
+
+Catatan: membalas sebagai Page lewat Graph API butuh izin
+pages_manage_engagement + pages_read_user_content yang mensyaratkan App Review Meta.
+Script ini sengaja hanya menulis draf agar tidak gagal berulang.
+"""
 import json
 import os
 import urllib.parse
@@ -10,6 +15,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parent.parent
 CFG = ROOT / "tool" / "config.env"
 STATE = ROOT / "content" / "replied_comments.json"
+DRAFTS = ROOT / "tool" / "replies_queue.md"
 LIMIT = 10
 
 cfg = {}
@@ -55,16 +61,6 @@ def api(path, **params):
         return json.load(resp)
 
 
-def post_comment(comment_id, message):
-    data = urllib.parse.urlencode(
-        {"message": message, "access_token": TOKEN}).encode("utf-8")
-    req = urllib.request.Request(
-        f"https://graph.facebook.com/{comment_id}/comments",
-        data=data, method="POST")
-    with urllib.request.urlopen(req, timeout=30) as resp:
-        return json.load(resp)
-
-
 def pick(message, ident):
     low = message.lower()
     if "?" in message or any(w in low for w in ("how ", "what ", "why ", "should i")):
@@ -80,18 +76,18 @@ def pick(message, ident):
 
 
 def main():
-    replied = set()
+    seen = set()
     if STATE.exists():
-        replied = set(json.loads(STATE.read_text(encoding="utf-8")).get("ids", []))
+        seen = set(json.loads(STATE.read_text(encoding="utf-8")).get("ids", []))
     cutoff = datetime.now(timezone.utc) - timedelta(days=14)
     try:
         posts = api(f"{PAGE}/posts", fields="id", limit=20).get("data", [])
     except Exception as exc:
         print("Gagal ambil post:", str(exc)[:160])
         return
-    done = 0
+    drafts = []
     for post in posts:
-        if done >= LIMIT:
+        if len(drafts) >= LIMIT:
             break
         try:
             comments = api(post["id"] + "/comments",
@@ -99,13 +95,13 @@ def main():
         except Exception:
             continue
         for c in comments:
-            if done >= LIMIT:
+            if len(drafts) >= LIMIT:
                 break
             cid = c.get("id", "")
             msg = (c.get("message") or "").strip()
-            who = (c.get("from") or {}).get("id", "")
+            who = (c.get("from") or {}).get("name", "?")
             created = c.get("created_time", "")
-            if not cid or cid in replied or not msg or who == PAGE:
+            if not cid or cid in seen or not msg:
                 continue
             try:
                 when = datetime.fromisoformat(created.replace("Z", "+00:00"))
@@ -113,17 +109,17 @@ def main():
                     continue
             except ValueError:
                 pass
-            reply = pick(msg, cid)
-            try:
-                result = post_comment(cid, reply)
-                if result.get("id"):
-                    replied.add(cid)
-                    done += 1
-                    print("balas", cid[-12:], "->", reply[:60])
-            except Exception as exc:
-                print("gagal balas", cid[-12:], str(exc)[:120])
-    STATE.write_text(json.dumps({"ids": sorted(replied)}, indent=2) + "\n", encoding="utf-8")
-    print(f"selesai: {done} balasan baru, {len(replied)} total terbalas")
+            seen.add(cid)
+            drafts.append((who, msg, pick(msg, cid)))
+    if drafts:
+        now = datetime.now(timezone(timedelta(hours=7))).strftime("%Y-%m-%d %H:%M WIB")
+        lines = [f"# Draf balasan — {now}", "",
+                 "Salin manual di aplikasi Facebook (izin balas Page butuh App Review).", ""]
+        for who, msg, reply in drafts:
+            lines += [f"- **{who}:** {msg}", f"  Balas: {reply}", ""]
+        DRAFTS.write_text("\n".join(lines) + "\n", encoding="utf-8")
+    STATE.write_text(json.dumps({"ids": sorted(seen)}, indent=2) + "\n", encoding="utf-8")
+    print(f"selesai: {len(drafts)} draf baru, {len(seen)} komentar tercatat")
 
 
 if __name__ == "__main__":
