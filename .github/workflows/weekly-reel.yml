@@ -1,9 +1,9 @@
-name: Weekly reel
+name: Daily reel (US peak)
 
 on:
   schedule:
-    # Senin & Kamis 09:00 UTC = 16:00 WIB, setelah insights & penjadwalan teks
-    - cron: '0 9 * * 1,4'
+    # 16:00 UTC = 12:00 ET / 09:00 PT — jam puncak daring audiens AS
+    - cron: '0 16 * * *'
   workflow_dispatch:
 
 permissions:

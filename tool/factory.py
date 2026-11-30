@@ -400,7 +400,24 @@ def publish(cfg, reel, video, yes=False):
         except json.JSONDecodeError:
             result = {"raw": r.stdout}
     log(f"hasil publish: {json.dumps(result, ensure_ascii=False)[:500]}")
-    return any(k in result for k in ("id", "video_id", "post_id")) and "error" not in result
+    ok = any(k in result for k in ("id", "video_id", "post_id")) and "error" not in result
+    if ok:
+        # Komentar pertama dari Page memicu diskusi (sinyal interaksi organik).
+        pid = result.get("post_id") or result.get("id")
+        prompts = [
+            "Which one do you actually use? 👇",
+            "Save this for payday. Which tip is new to you? 👇",
+            "What would you add to this list? 👇",
+        ]
+        prompt = reel.get("comment") or prompts[
+            sum(ord(c) for c in reel.get("id", "R")) % len(prompts)]
+        try:
+            seeded = api_post(f"https://graph.facebook.com/{pid}/comments",
+                              {"message": prompt, "access_token": token})
+            log(f"seed comment: {str(seeded)[:120]}")
+        except Exception as exc:
+            log(f"seed comment dilewati: {str(exc)[:120]}")
+    return ok
 
 
 def main():

@@ -70,10 +70,10 @@ Postingan dikirim oleh Facebook lewat `scheduled_publish_time` — HP tidak perl
 
 - `weekly-insights.yml` — Senin 08:00 UTC: tarik Insights, isi `04_TRACKER.csv`, buat draf balasan.
 - `auto-schedule.yml` — Senin 08:30 UTC: jadwalkan 7 konten berikutnya dari `content/bank.json`.
-- `weekly-reel.yml` — Senin & Kamis 09:00 UTC: build + publish 1 Reel baru dari `tool/content/reels.json` (stok Pixabay, voice-over, tanpa fallback warna).
+- `weekly-reel.yml` — **tiap hari 16:00 UTC (12:00 ET / 09:00 PT)**: build + publish 1 Reel baru dari `tool/content/reels.json` (stok Pixabay, voice-over, tanpa fallback warna, CTA share + komentar pertama). Melewati jadwal bila ada Reel < 24 jam.
 - `auto-reply.yml` — tiap 6 jam: balas komentar baru dengan template aman (maks. 10 per run).
 - `publish-site.yml` — regenerate situs SEO di `docs/` (GitHub Pages): **https://sunarno85.github.io/paycheck-playbook/**
-- Bank berisi **135 konten teks** (± 19 minggu) dan **15 skrip Reel** baru (R13–R28). Facebook yang mengirim post pada jamnya — HP tidak perlu menyala.
+- Bank berisi **135 konten teks** (± 19 minggu) dan **34 skrip Reel** baru (R16–R49). Facebook yang mengirim post pada jamnya — HP tidak perlu menyala.
 
 Baca **`06_GROWTH_PLAN.md`** untuk rencana discoverability + langkah UI yang tersisa.
 
