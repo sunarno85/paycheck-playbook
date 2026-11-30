@@ -1,4 +1,4 @@
-# Draf balasan komentar — 2026-11-27
+# Draf balasan komentar — 2026-11-30
 
 Balas dengan kalimat lengkap, bukan cuma emoji.
 
