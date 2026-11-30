@@ -28,17 +28,42 @@ jobs:
 
       - name: Tentukan Reel berikutnya
         id: next
+        env:
+          PAGE_ID: ${{ secrets.PAGE_ID }}
+          PAGE_ACCESS_TOKEN: ${{ secrets.PAGE_ACCESS_TOKEN }}
         run: |
           CODE=$(python - <<'PY'
-          import json, pathlib
+          import json, os, pathlib, urllib.parse, urllib.request
+          from datetime import datetime, timedelta, timezone
+
           state = json.loads(pathlib.Path('tool/content/reel_state.json').read_text())
           scripts = json.loads(pathlib.Path('tool/content/reels.json').read_text())
           nxt = 'R' + str(int(state['last'][1:]) + 1)
+
+          # Jangan publish 3 Reel dalam sehari kalau batch sudah dijalankan manual.
+          url = 'https://graph.facebook.com/{}/videos?'.format(os.environ['PAGE_ID'])
+          url += urllib.parse.urlencode({
+              'fields': 'created_time', 'limit': 1,
+              'access_token': os.environ['PAGE_ACCESS_TOKEN']})
+          try:
+              with urllib.request.urlopen(url, timeout=20) as resp:
+                  items = json.load(resp).get('data', [])
+              if items:
+                  last = datetime.fromisoformat(
+                      items[0]['created_time'].replace('Z', '+00:00'))
+                  if datetime.now(timezone.utc) - last < timedelta(hours=24):
+                      print('')
+                      raise SystemExit
+          except SystemExit:
+              raise
+          except Exception as exc:
+              print(' WARNING: gagal cek Reel terakhir: {}'.format(str(exc)[:100]))
+
           print(nxt if nxt in scripts else '')
           PY
           )
           echo "code=$CODE" >> "$GITHUB_OUTPUT"
-          if [ -n "$CODE" ]; then echo "Reel berikutnya: $CODE"; else echo "Skrip habis — dilewati."; fi
+          if [ -n "$CODE" ]; then echo "Reel berikutnya: $CODE"; else echo "Dilewati: Reel < 24 jam atau skrip habis."; fi
 
       - name: Tulis config dari secrets
         if: steps.next.outputs.code != ''
