@@ -58,7 +58,14 @@ while IFS= read -r f; do
     FAILED=$((FAILED + 1))
     echo "  GAGAL $REL -> $(printf '%s' "$RESULT" | head -c 160)"
   fi
-done < <(find "$ROOT" -type f ! -path '*/output/*' ! -path '*/assets/_tmp/*' | sort)
+done < <(find "$ROOT" -type f \
+  ! -path '*/.git/*' \
+  ! -path '*/__pycache__/*' \
+  ! -path '*/output/*' \
+  ! -path '*/assets/_tmp/*' \
+  ! -name '.github_token' \
+  ! -name '*.pyc' \
+  | sort)
 
 echo ""
 echo "Selesai: $COUNT file berhasil, $FAILED gagal."
