@@ -33,7 +33,7 @@ jobs:
           PAGE_ACCESS_TOKEN: ${{ secrets.PAGE_ACCESS_TOKEN }}
         run: |
           CODE=$(python - <<'PY'
-          import json, os, pathlib, urllib.parse, urllib.request
+          import json, os, pathlib, sys, urllib.parse, urllib.request
           from datetime import datetime, timedelta, timezone
 
           state = json.loads(pathlib.Path('tool/content/reel_state.json').read_text())
@@ -57,11 +57,17 @@ jobs:
           except SystemExit:
               raise
           except Exception as exc:
-              print(' WARNING: gagal cek Reel terakhir: {}'.format(str(exc)[:100]))
+              # Gagal cek = jangan lanjut buta. Pesan ke stderr agar CODE tetap bersih.
+              print('ERROR: gagal cek Reel terakhir: {}'.format(str(exc)[:160]),
+                    file=sys.stderr)
+              raise SystemExit(1)
 
           print(nxt if nxt in scripts else '')
           PY
           )
+          if ! printf '%s' "$CODE" | grep -Eq '^R[0-9]+$'; then
+            CODE=""
+          fi
           echo "code=$CODE" >> "$GITHUB_OUTPUT"
           if [ -n "$CODE" ]; then echo "Reel berikutnya: $CODE"; else echo "Dilewati: Reel < 24 jam atau skrip habis."; fi
 
@@ -113,7 +119,7 @@ jobs:
           git config user.email "bot@users.noreply.github.com"
           git add tool/content/reel_state.json
           if ! git diff --cached --quiet; then
-            git commit -m "Weekly reel: $CODE"
+            git commit -m "Daily reel: $CODE"
             git push
           fi
 
