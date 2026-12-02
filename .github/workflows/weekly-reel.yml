@@ -51,7 +51,7 @@ jobs:
               if items:
                   last = datetime.fromisoformat(
                       items[0]['created_time'].replace('Z', '+00:00'))
-                  if datetime.now(timezone.utc) - last < timedelta(hours=24):
+                  if datetime.now(timezone.utc) - last < timedelta(hours=20):
                       print('')
                       raise SystemExit
           except SystemExit:
@@ -69,7 +69,7 @@ jobs:
             CODE=""
           fi
           echo "code=$CODE" >> "$GITHUB_OUTPUT"
-          if [ -n "$CODE" ]; then echo "Reel berikutnya: $CODE"; else echo "Dilewati: Reel < 24 jam atau skrip habis."; fi
+          if [ -n "$CODE" ]; then echo "Reel berikutnya: $CODE"; else echo "Dilewati: Reel < 20 jam atau skrip habis."; fi
 
       - name: Tulis config dari secrets
         if: steps.next.outputs.code != ''
