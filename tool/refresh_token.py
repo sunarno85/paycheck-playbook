@@ -6,6 +6,7 @@ Tidak pernah mencetak nilai token.
 """
 import json
 import os
+import re
 import subprocess
 import sys
 import urllib.parse
@@ -60,7 +61,13 @@ def main():
     if not USER_TOKEN.exists() or not USER_TOKEN.read_text().strip():
         print(f"ERROR: {USER_TOKEN} kosong. Simpan user token dulu.")
         return 1
-    token = USER_TOKEN.read_text().strip()
+    raw = USER_TOKEN.read_text().strip()
+    # Terima token mentah atau seluruh URL redirect yang berisi access_token.
+    match = re.search(r"access_token=([^&\s]+)", raw)
+    token = urllib.parse.unquote(match.group(1)) if match else raw
+    if match:
+        USER_TOKEN.write_text(token + "\n", encoding="utf-8")
+        USER_TOKEN.chmod(0o600)
     try:
         dbg = api("debug_token", input_token=token, access_token=token).get("data", {})
     except Exception as exc:
