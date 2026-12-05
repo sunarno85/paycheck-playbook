@@ -146,7 +146,11 @@ def get_status():
 
 
 def next_available_dates(count):
-    """Tanggal ET kosong setelah jadwal terakhir, agar tidak menimpa jadwal lama."""
+    """Tanggal ET kosong setelah jadwal terakhir, hanya Senin/Rabu/Jumat.
+
+    Post teks sengaja 3x/minggu pukul 09:00 ET agar tidak bertabrakan dengan
+    Reel harian pukul 12:00 ET. Mayoritas feed tetap video.
+    """
     dates = set()
     try:
         for item in api_get(f"{PAGE}/scheduled_posts",
@@ -162,28 +166,33 @@ def next_available_dates(count):
         start = max(dates) + timedelta(days=1)
     else:
         start = datetime.now(timezone.utc).date() + timedelta(days=1)
-    return [start + timedelta(days=i) for i in range(count)]
+    picked, cursor = [], start
+    while len(picked) < count:
+        if cursor.weekday() in (0, 2, 4):  # Senin, Rabu, Jumat
+            picked.append(cursor)
+        cursor += timedelta(days=1)
+    return picked
 
 
 def preview_batch():
     bank = load_bank()
-    pending = [p for p in bank if not p.get("used")][:7]
+    pending = [p for p in bank if not p.get("used")][:3]
     days = next_available_dates(len(pending))
     return {"message": f"{len(pending)} konten siap dijadwalkan",
             "results": [{"id": p["id"], "title": p["title"],
-                         "time": d.strftime("%Y-%m-%d") + " 12:15 ET"}
+                         "time": d.strftime("%Y-%m-%d") + " 09:00 ET"}
                         for p, d in zip(pending, days)]}
 
 
 def schedule_next_batch():
     bank = load_bank()
-    pending = [p for p in bank if not p.get("used")][:7]
+    pending = [p for p in bank if not p.get("used")][:3]
     if not pending:
         return {"ok": False, "message": "Bank konten habis."}
     days = next_available_dates(len(pending))
     results = []
     for post, day in zip(pending, days):
-        when = datetime(day.year, day.month, day.day, 12, 15,
+        when = datetime(day.year, day.month, day.day, 9, 0,
                         tzinfo=timezone(timedelta(hours=et_offset(day))))
         try:
             res = api_post(f"{PAGE}/feed", message=post["message"],

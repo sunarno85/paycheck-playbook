@@ -26,6 +26,9 @@ jobs:
       - name: Install edge-tts
         run: pip install -r tool/requirements.txt
 
+      - name: Quality gate
+        run: python tool/quality_check.py
+
       - name: Tentukan Reel berikutnya
         id: next
         env:

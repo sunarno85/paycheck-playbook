@@ -109,7 +109,7 @@ async function preview(){
   }catch(e){toast('Error: '+e.message)}
 }
 document.getElementById('btn-preview').onclick=preview;
-document.getElementById('btn-schedule').onclick=e=>action(e.target,'/api/schedule','Jadwalkan 7 post berikutnya dari bank konten?');
+document.getElementById('btn-schedule').onclick=e=>action(e.target,'/api/schedule','Jadwalkan 3 post berikutnya (Senin/Rabu/Jumat 09:00 ET)?');
 document.getElementById('btn-insights').onclick=e=>action(e.target,'/api/insights');
 document.getElementById('btn-secrets').onclick=e=>action(e.target,'/api/secrets','Sinkronkan config.env ke GitHub Secrets?');
 document.getElementById('btn-refresh').onclick=refresh;

@@ -62,18 +62,19 @@ bash ~/fb-us-money/tool/publish_from_dir.sh /path/ke/output   # publish dari art
 bash ~/fb-us-money/tool/start_panel.sh
 ```
 
-Buka **http://127.0.0.1:8765** di browser HP, lalu pilih **Add to Home Screen** supaya tampil seperti aplikasi. Panel menampilkan status Page, token/izin, jadwal, Insights, dan draf balasan komentar. Tombol **Pratinjau** menunjukkan tanggal sebelum menjadwalkan 7 konten berikutnya dari `content/bank.json`.
+Buka **http://127.0.0.1:8765** di browser HP, lalu pilih **Add to Home Screen** supaya tampil seperti aplikasi. Panel menampilkan status Page, token/izin, jadwal, Insights, dan draf balasan komentar. Tombol **Pratinjau** menunjukkan tanggal sebelum menjadwalkan 3 konten berikutnya dari `content/bank.json`.
 
 Postingan dikirim oleh Facebook lewat `scheduled_publish_time` — HP tidak perlu menyala terus.
 
 ### Berjalan otomatis (tanpa campur tangan)
 
 - `weekly-insights.yml` — Senin 08:00 UTC: tarik Insights, isi `04_TRACKER.csv`, buat draf balasan.
-- `auto-schedule.yml` — Senin 08:30 UTC: jadwalkan 7 konten berikutnya dari `content/bank.json`.
+- `auto-schedule.yml` — Senin 08:30 UTC: jadwalkan **3 konten berikutnya** (Senin/Rabu/Jumat 09:00 ET) dari `content/bank.json`, supaya tidak bertabrakan dengan Reel 12:00 ET.
 - `weekly-reel.yml` — **tiap hari 16:00 UTC (12:00 ET / 09:00 PT)**: build + publish 1 Reel baru dari `tool/content/reels.json` (stok Pixabay, voice-over, tanpa fallback warna, CTA share). Melewati jadwal bila ada Reel < 20 jam (anti-dobel), sehingga catch-up tetap bisa jalan tiap hari.
 - `auto-reply.yml` — tiap 6 jam: kumpulkan **draf** balasan komentar ke `tool/replies_queue.md` (maks. 10/run). Membalas otomatis sebagai Page butuh izin `pages_manage_engagement` yang mensyaratkan App Review Meta.
 - `publish-site.yml` — regenerate situs SEO di `docs/` (GitHub Pages): **https://sunarno85.github.io/paycheck-playbook/**
-- Bank berisi **135 konten teks** (± 19 minggu) dan **34 skrip Reel** baru (R16–R49). Facebook yang mengirim post pada jamnya — HP tidak perlu menyala.
+- Bank berisi **97 konten teks unik** (± 14 minggu) dan **34 skrip Reel** baru (R16–R49). Facebook yang mengirim post pada jamnya — HP tidak perlu menyala.
+- `tool/quality_check.py` menjadi gerbang wajib sebelum build/publish: menolak duplikat, caption tanpa CTA/disclaimer, overlay terpotong, video tanpa audio, dan durasi yang tidak cocok.
 
 Baca **`06_GROWTH_PLAN.md`** untuk rencana discoverability + langkah UI yang tersisa.
 

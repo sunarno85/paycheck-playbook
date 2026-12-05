@@ -12,6 +12,7 @@ DOCS = ROOT / "docs"
 PAGES = DOCS / "p"
 BANK = ROOT / "content" / "bank.json"
 REELS = ROOT / "tool" / "content" / "reels.json"
+REEL_STATE = ROOT / "tool" / "content" / "reel_state.json"
 BASE = "https://sunarno85.github.io/paycheck-playbook"
 FB = "https://www.facebook.com/paycheckplaybookus"
 SITE_TITLE = "Paycheck Playbook — Practical US Money Tips"
@@ -75,6 +76,11 @@ def post_page(post):
 def main():
     bank = json.loads(BANK.read_text(encoding="utf-8"))
     reels = json.loads(REELS.read_text(encoding="utf-8"))
+    state = (json.loads(REEL_STATE.read_text(encoding="utf-8"))
+             if REEL_STATE.exists() else {"last": "R0"})
+    last_num = int(str(state.get("last", "R0"))[1:] or 0)
+    # Bersihkan halaman lama supaya post duplikat/yang dihapus tidak tertinggal di SEO.
+    shutil.rmtree(PAGES, ignore_errors=True)
     PAGES.mkdir(parents=True, exist_ok=True)
     (DOCS / "icon.png").write_bytes(
         (ROOT / "tool" / "panel" / "icon.png").read_bytes())
@@ -101,6 +107,12 @@ def main():
     # Reel index
     rlines = []
     for reel in reels.values():
+        # Hanya Reel yang sudah tayang; skrip mendatang jangan dibocorkan ke SEO.
+        try:
+            if int(str(reel.get("id", "R0"))[1:]) > last_num:
+                continue
+        except ValueError:
+            continue
         rlines.append(f"<div class='card'><b>{E(reel['title'])}</b><p>{E((reel.get('caption') or '').split(chr(10))[0])}</p></div>")
     (DOCS / "reels.html").write_text(
         shell("Reels — Paycheck Playbook", DESC,

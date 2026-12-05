@@ -109,21 +109,22 @@ def tts(cfg, reel, path):
         return True
     exe = need("edge-tts")
     if exe:
-        r = run([exe, "--voice", cfg["VOICE"], "--text", reel["vo"],
-                 "--write-media", str(path)])
-        if r.returncode == 0 and path.exists():
-            log(f"voice-over dibuat (Edge TTS {cfg['VOICE']})")
-            return True
-        log(f"edge-tts gagal: {r.stderr[:200] if r.stderr else 'unknown'}")
+        for attempt in range(2):
+            r = run([exe, "--voice", cfg["VOICE"], "--text", reel["vo"],
+                     "--write-media", str(path)])
+            if r.returncode == 0 and path.exists() and path.stat().st_size > 5000:
+                log(f"voice-over dibuat (Edge TTS {cfg['VOICE']})")
+                return True
+            log(f"edge-tts gagal (percobaan {attempt + 1}): "
+                f"{r.stderr[:160] if r.stderr else 'unknown'}")
     g = need("gtts-cli")
     if g:
         r = run([g, reel["vo"], "--lang", "en-us", "--output", str(path)])
-        if r.returncode == 0 and path.exists():
+        if r.returncode == 0 and path.exists() and path.stat().st_size > 5000:
             log("voice-over dibuat (gTTS)")
             return True
-    log("WARNING: engine TTS tidak ada — pakai audio diam. Install: pip install edge-tts")
-    run(["ffmpeg", "-y", "-f", "lavfi", "-i", "anullsrc=r=44100:cl=mono",
-         "-t", "35", "-c:a", "libmp3lame", str(path)])
+    # Jangan pernah publish video tanpa suara.
+    log("ERROR: voice-over gagal dibuat. Build dibatalkan.")
     return False
 
 
@@ -178,10 +179,9 @@ def fetch_clips(cfg, reel, outdir):
         except Exception as exc:
             log(f"stok '{query}' gagal: {exc}")
         if not ok:
-            log(f"fallback warna solid untuk '{query}' (isi PEXELS_API_KEY/PIXABAY_API_KEY untuk stok asli)")
-            run(["ffmpeg", "-y", "-f", "lavfi",
-                 "-i", "color=c=0x0F3D3E:s=1080x1920:d=12",
-                 "-c:v", "libx264", "-pix_fmt", "yuv420p", str(dest)])
+            # Video latar warna solid bukan kualitas yang dijanjikan. Batalkan build.
+            log(f"ERROR: tidak ada footage untuk '{query}'. Build dibatalkan.")
+            return None
         paths.append(dest)
     return paths
 
@@ -288,26 +288,24 @@ def render(cfg, reel, audio, clips, out):
             "-movflags", "+faststart", str(out)]
     r = run(cmd)
     if r.returncode != 0:
-        log("render dengan overlay gagal — coba tanpa teks")
-        if r.stderr:
-            log(r.stderr[-500:])
-        graph, last = build_filter(cfg, reel, clips, dur, False)
-        cmd = ["ffmpeg", "-y"]
-        for clip in clips:
-            cmd += ["-i", str(clip)]
-        cmd += ["-i", str(audio), "-filter_complex", graph,
-                "-map", f"[{last}]", "-map", f"{len(clips)}:a", "-shortest",
-                "-c:v", "libx264", "-preset", "veryfast", "-crf", "24",
-                "-pix_fmt", "yuv420p", "-c:a", "aac", "-b:a", "128k", str(out)]
-        r = run(cmd)
-    if r.returncode != 0:
+        # Jangan pernah fallback ke video tanpa teks; itu bukan kualitas yang dijanjikan.
         log(f"ERROR render {reel['id']}: {r.stderr[-600:] if r.stderr else 'unknown'}")
         return False
     vw, vh = probe_size(out) or (0, 0)
     if (vw, vh) != (1080, 1920):
         log(f"ERROR: resolusi {vw}x{vh}, diharapkan 1080x1920")
         return False
-    log(f"validasi: {vw}x{vh}, {duration(out):.1f}s (audio {dur:.1f}s)")
+    vdur = duration(out)
+    if dur < 5:
+        log(f"ERROR: audio terlalu pendek ({dur:.1f}s)")
+        return False
+    if abs(vdur - dur) > 0.6:
+        log(f"ERROR: durasi video {vdur:.1f}s tidak cocok dengan audio {dur:.1f}s")
+        return False
+    if out.stat().st_size < 50000:
+        log(f"ERROR: file video terlalu kecil ({out.stat().st_size} bytes)")
+        return False
+    log(f"validasi: {vw}x{vh}, {vdur:.1f}s (audio {dur:.1f}s)")
     log(f"video siap: {out}")
     return True
 
@@ -320,7 +318,7 @@ def write_pack(cfg, reel, video):
         "",
         f"- Video: `{video}`",
         f"- Durasi: ±{dur:.0f} detik",
-        "- Jam: 07:30 ET (19:30 WIB saat EST)",
+        "- Jam: 12:00 ET / 09:00 PT (16:00 UTC)",
         "- Audiens: Public",
         "",
         "## Voice-over",
@@ -446,8 +444,13 @@ def main():
                     failed = True
                 continue
             audio = TMP / f"{rid}_vo.mp3"
-            tts(cfg, reel, audio)
+            if not tts(cfg, reel, audio):
+                failed = True
+                continue
             clips = fetch_clips(cfg, reel, TMP)
+            if not clips:
+                failed = True
+                continue
             if not render(cfg, reel, audio, clips, video):
                 failed = True
                 continue

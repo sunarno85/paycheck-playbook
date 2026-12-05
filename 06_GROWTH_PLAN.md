@@ -6,10 +6,10 @@ Tujuan: **mudah ditemukan** dan **ramai secara organik**. Tidak ada beli followe
 
 | Sinyal | Otomasi | Efek |
 |---|---|---|
-| Konsistensi | 1 post teks/hari pukul 12:15 ET (jam makan siang AS) | Algoritma menyukai Page yang rutin |
+| Konsistensi | 3 post teks/minggu pukul 09:00 ET (Senin/Rabu/Jumat) | Mayoritas feed tetap video; tidak bertabrakan dengan Reel |
 | Format video | 1 Reel/hari jam 16:00 UTC (12:00 ET / 09:00 PT) | Reel punya jangkauan organik terbesar; jam puncak AS |
 | Draf balasan | `auto-reply.yml` tiap 6 jam, template aman, maks. 10/run | Siap disalin manual; balas otomatis butuh App Review |
-| Discoverability Google | `publish-site.yml` → 135 artikel di GitHub Pages + sitemap | Page & konten muncul di pencarian, bukan hanya di Facebook |
+| Discoverability Google | `publish-site.yml` → 97 artikel unik di GitHub Pages + sitemap | Page & konten muncul di pencarian, bukan hanya di Facebook |
 | Pengukuran | `weekly-insights.yml` tiap Senin 08:00 UTC | Lihat format mana yang menang, lalu sesuaikan |
 
 Situs: **https://sunarno85.github.io/paycheck-playbook/**

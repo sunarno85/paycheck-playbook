@@ -360,19 +360,19 @@
   },
   "R23": {
     "id": "R23",
-    "title": "Subscription audit",
-    "vo": "Open your last card statement and circle every recurring charge. Ask three questions: did I use it, would I miss it, and is there a cheaper plan? Then cancel just one. Do this every thirty days, not once a year. One small cancellation each month is twelve fewer charges next year. For educational purposes only. Not financial advice.",
+    "title": "Credit limit increase",
+    "vo": "Your credit limit affects utilization more than your balance alone. A higher limit can lower the percentage you use, but only if you don't spend more. Ask your issuer for an increase only when your income and payment history support it. Don't accept a hard pull without checking. For educational purposes only. Not financial advice.",
     "overlays": [
-      "Circle recurring charges",
-      "Cancel just one",
-      "Repeat in 30 days"
+      "Limit up ≠ spend up",
+      "Ask with history",
+      "Watch the hard pull"
     ],
     "stock_queries": [
-      "credit card statement",
-      "phone subscriptions",
-      "laptop screen"
+      "credit card",
+      "bank app",
+      "phone call"
     ],
-    "caption": "Comment AUDIT if you found one. Save this.\n\nShare this with someone who needs it.\n\nFor educational purposes only. Not financial advice.\n\n#Subscriptions #SavingMoney #PersonalFinance #USMoney"
+    "caption": "Would a higher limit help you? Save this.\n\nAsk before you apply.\n\nShare this with someone who needs it.\n\nFor educational purposes only. Not financial advice.\n\n#CreditScore #CreditUtilization #PersonalFinance #USMoney"
   },
   "R24": {
     "id": "R24",
@@ -392,19 +392,19 @@
   },
   "R25": {
     "id": "R25",
-    "title": "Starter emergency fund",
-    "vo": "Don't aim for six months of expenses on day one. Start with five hundred dollars. It absorbs a flat tire, a small copay, a late deposit. Keep it in a separate savings account so you don't spend it accidentally. Once that's done, target one month of essentials. Progress beats a perfect number. For educational purposes only. Not financial advice.",
+    "title": "24-hour purchase rule",
+    "vo": "Before any non-essential purchase, wait twenty-four hours. Put it in a note instead of a cart. If you still want it tomorrow, compare it with your weekly spending. Most impulse buys lose their pull overnight. The rule costs nothing and works on any budget. For educational purposes only. Not financial advice.",
     "overlays": [
-      "Step 1: $500",
-      "Separate account",
-      "Then 1 month"
+      "Wait 24 hours",
+      "Note, not cart",
+      "Still want it?"
     ],
     "stock_queries": [
-      "savings account",
-      "car keys",
-      "piggy bank"
+      "online shopping",
+      "phone note",
+      "wallet"
     ],
-    "caption": "What stage are you at? Save this.\n\nShare this with someone who needs it.\n\nFor educational purposes only. Not financial advice.\n\n#EmergencyFund #SavingMoney #PersonalFinance #USMoney"
+    "caption": "What purchase should you sleep on? Save this.\n\nTry it before your next checkout.\n\nShare this with someone who needs it.\n\nFor educational purposes only. Not financial advice.\n\n#Spending #Budgeting #PersonalFinance #USMoney"
   },
   "R26": {
     "id": "R26",
@@ -440,19 +440,19 @@
   },
   "R28": {
     "id": "R28",
-    "title": "Weekly money date",
-    "vo": "Pick one day a week, twenty minutes, same time. Check what came in, what went out, and next week's bills. Then write down one thing that went well. That's the whole system. The goal isn't to obsess over numbers — it's to stop being surprised by them. For educational purposes only. Not financial advice.",
+    "title": "Annual fee decision",
+    "vo": "An annual fee is only worth it if the card earns more than it costs. Add up the rewards you actually used last year. Subtract the fee. Check whether a no-fee card fits better. Then call and ask for a retention offer before you cancel. For educational purposes only. Not financial advice.",
     "overlays": [
-      "20 minutes, once a week",
-      "In / out / upcoming",
-      "One win"
+      "Add up rewards",
+      "Subtract the fee",
+      "Ask for retention"
     ],
     "stock_queries": [
-      "notebook and pen",
-      "calendar on phone",
-      "desk with laptop"
+      "credit card",
+      "calculator",
+      "phone call"
     ],
-    "caption": "Which day is your money date? Save this.\n\nShare this with someone who needs it.\n\nFor educational purposes only. Not financial advice.\n\n#MoneyDate #Budgeting #PersonalFinance #USMoney"
+    "caption": "Do you track your annual fee? Save this.\n\nRun the math before you renew.\n\nShare this with someone who needs it.\n\nFor educational purposes only. Not financial advice.\n\n#CreditCards #MoneyTips #PersonalFinance #USMoney"
   },
   "R29": {
     "id": "R29",
@@ -473,7 +473,7 @@
   "R30": {
     "id": "R30",
     "title": "HSA vs FSA",
-    "vo": "Two accounts, two very different rules. An HSA pairs with a high-deductible plan and carries over. An FSA is usually use-it-or-lose-it. Contribution limits change every year. Read your plan documents before you choose. For educational purposes only. Not financial advice.",
+    "vo": "An HSA and an FSA look similar. One can follow you for years. An HSA pairs with a high-deductible plan and carries over. An FSA is usually use-it-or-lose-it. Contribution limits change every year. Read your plan documents before you choose. For educational purposes only. Not financial advice.",
     "overlays": [
       "HSA carries over",
       "FSA has a deadline",
@@ -484,12 +484,12 @@
       "pharmacy counter",
       "paperwork"
     ],
-    "caption": "Two accounts, two very different rules.\n\n• An HSA pairs with a high-deductible plan and carries over.\n• An FSA is usually use-it-or-lose-it.\n• Contribution limits change every year.\n• Read your plan documents before you choose.\n\nWhich one do you have? 👇\n\nShare this with someone who needs it.\n\nFor educational purposes only. Not financial advice.\n\n#PersonalFinance #MoneyTips #USMoney"
+    "caption": "An HSA and an FSA look similar. One can follow you for years.\n\n• An HSA pairs with a high-deductible plan and carries over.\n• An FSA is usually use-it-or-lose-it.\n• Contribution limits change every year.\n• Read your plan documents before you choose.\n\nWhich one do you have? 👇\n\nShare this with someone who needs it.\n\nFor educational purposes only. Not financial advice.\n\n#PersonalFinance #MoneyTips #USMoney"
   },
   "R31": {
     "id": "R31",
     "title": "Roth vs traditional",
-    "vo": "Same goal, different tax timing. Traditional may give a deduction now and tax withdrawals later. Roth uses after-tax money now and qualified withdrawals are tax-free. Income and your employer plan decide what's available. Read the plan summary before you pick. For educational purposes only. Not financial advice.",
+    "vo": "Roth or traditional? The difference is when you pay tax. Traditional may give a deduction now and tax withdrawals later. Roth uses after-tax money now and qualified withdrawals are tax-free. Income and your employer plan decide what's available. Read the plan summary before you pick. For educational purposes only. Not financial advice.",
     "overlays": [
       "Traditional: tax later",
       "Roth: tax now",
@@ -500,7 +500,7 @@
       "office desk",
       "calculator"
     ],
-    "caption": "Same goal, different tax timing.\n\n• Traditional may give a deduction now and tax withdrawals later.\n• Roth uses after-tax money now and qualified withdrawals are tax-free.\n• Income and your employer plan decide what's available.\n• Read the plan summary before you pick.\n\nWhich do you contribute to? 👇\n\nShare this with someone who needs it.\n\nFor educational purposes only. Not financial advice.\n\n#PersonalFinance #MoneyTips #USMoney"
+    "caption": "Roth or traditional? The difference is when you pay tax.\n\n• Traditional may give a deduction now and tax withdrawals later.\n• Roth uses after-tax money now and qualified withdrawals are tax-free.\n• Income and your employer plan decide what's available.\n• Read the plan summary before you pick.\n\nWhich do you contribute to? 👇\n\nShare this with someone who needs it.\n\nFor educational purposes only. Not financial advice.\n\n#PersonalFinance #MoneyTips #USMoney"
   },
   "R32": {
     "id": "R32",
@@ -633,18 +633,18 @@
   "R40": {
     "id": "R40",
     "title": "Holiday spending cap",
-    "vo": "Decide the number before December starts. List everyone you're buying for. Set a per-person amount. Add shipping and wrapping to the total. When the cap is hit, you're done. For educational purposes only. Not financial advice.",
+    "vo": "Set the gift budget before you open a shopping app. List everyone you're buying for. Set one total, then divide it. Add shipping and wrapping. When the cap is hit, you're done. For educational purposes only. Not financial advice.",
     "overlays": [
-      "List everyone",
-      "Set per-person",
-      "Include shipping"
+      "One total first",
+      "Include shipping",
+      "Stop at the cap"
     ],
     "stock_queries": [
       "holiday gifts",
       "shopping bags",
       "calendar"
     ],
-    "caption": "Decide the number before December starts.\n\n• List everyone you're buying for.\n• Set a per-person amount.\n• Add shipping and wrapping to the total.\n• When the cap is hit, you're done.\n\nWhat's your cap? 👇\n\nShare this with someone who needs it.\n\nFor educational purposes only. Not financial advice.\n\n#PersonalFinance #MoneyTips #USMoney"
+    "caption": "Set the gift budget before you open a shopping app.\n\n• List everyone you're buying for.\n• Set a per-person amount.\n• Add shipping and wrapping to the total.\n• When the cap is hit, you're done.\n\nWhat's your cap? 👇\n\nShare this with someone who needs it.\n\nFor educational purposes only. Not financial advice.\n\n#PersonalFinance #MoneyTips #USMoney"
   },
   "R41": {
     "id": "R41",
