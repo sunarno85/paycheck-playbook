@@ -98,9 +98,11 @@ rows = [r for r in rows[1:] if not r or r[0] != today] + [row]
 with tracker.open("w", newline="", encoding="utf-8") as fh:
     csv.writer(fh).writerows([header] + rows)
 
-# Draf balasan komentar terbaru
-lines = [f"# Draf balasan komentar — {today}", "",
-         "Balas dengan kalimat lengkap, bukan cuma emoji.", ""]
+# Digest komentar terbaru. JANGAN tulis ke tool/replies_pending.md:
+# file itu milik tool/auto_reply.py (draf SPLIT + state), dan menimpanya
+# akan menghapus draf yang belum dibalas.
+lines = [f"# Digest komentar — {today}", "",
+         "Draf balasan detail ada di tool/replies_pending.md (auto_reply.py).", ""]
 try:
     posts = api(f"{PAGE}/posts", fields="id,message,created_time", limit=10).get("data", [])
 except Exception:
@@ -118,12 +120,10 @@ for post in posts:
     lines += [f"## Post: {snippet}", ""]
     for c in comments:
         who = (c.get("from") or {}).get("name", "?")
-        lines += [f"- **{who}:** {(c.get('message') or '').strip()}",
-                  f"  Balas: thanks for sharing this! ...", ""]
+        lines += [f"- **{who}:** {(c.get('message') or '').strip()}", ""]
         count += 1
-if count == 0:
-    lines.append("Belum ada komentar baru minggu ini.")
-(ROOT / "tool" / "replies_pending.md").write_text("\n".join(lines) + "\n", encoding="utf-8")
+if count:
+    (ROOT / "tool" / "comment_digest.md").write_text("\n".join(lines) + "\n", encoding="utf-8")
 
 print(f"OK {today}: views={row[5]}, engagements={engaged}, reactions={reactions}, "
       f"followers={followers or 'n/a'}, komentar={count}")
