@@ -116,14 +116,25 @@ for post in posts:
         comments = []
     if not comments:
         continue
-    snippet = (post.get("message") or "").split("\n")[0][:70]
-    lines += [f"## Post: {snippet}", ""]
+    items = []
     for c in comments:
-        who = (c.get("from") or {}).get("name", "?")
-        lines += [f"- **{who}:** {(c.get('message') or '').strip()}", ""]
-        count += 1
+        author = c.get("from") or {}
+        # Lewati komentar yang ditulis Page sendiri.
+        if str(author.get("id", "")) == str(PAGE):
+            continue
+        who = author.get("name", "?")
+        items += [f"- **{who}:** {(c.get('message') or '').strip()}", ""]
+    if not items:
+        continue
+    snippet = (post.get("message") or "").split("\n")[0][:70]
+    lines += [f"## Post: {snippet}", ""] + items
+    count += len(items) // 2
+digest = ROOT / "tool" / "comment_digest.md"
 if count:
-    (ROOT / "tool" / "comment_digest.md").write_text("\n".join(lines) + "\n", encoding="utf-8")
+    digest.write_text("\n".join(lines) + "\n", encoding="utf-8")
+elif digest.exists():
+    # Jangan biarkan digest lama tampak seperti komentar baru.
+    digest.unlink()
 
 print(f"OK {today}: views={row[5]}, engagements={engaged}, reactions={reactions}, "
       f"followers={followers or 'n/a'}, komentar={count}")
