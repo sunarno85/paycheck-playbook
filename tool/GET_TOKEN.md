@@ -83,6 +83,51 @@ python factory.py publish R1        # dry-run, aman
 python factory.py publish R1 --yes  # benar-benar posting
 ```
 
+## 7. Izin `pages_read_user_content` (baca komentar)
+
+Izin ini **tidak** diatur di file repo — diatur di dashboard Meta app
+(`App ID 3183018081903193`). Tanpa izin ini, Graph API menolak
+`/comments` dengan `(#10) ... requires pages_read_user_content`.
+
+Langkah:
+
+1. Buka <https://developers.facebook.com/apps/3183018081903193/>.
+2. Menu kiri **App Review → Permissions and Features**
+   (UI baru: **App Review → Use cases** → pilih use case Page, mis.
+   *Manage everything on your Page*).
+3. Cari **`pages_read_user_content`**, klik **Request** /
+   **Request advanced access**. Tambahkan juga **`pages_manage_engagement`**
+   kalau ingin bisa membalas komentar via API.
+4. Untuk **Standard Access** (cukup untuk Page milik sendiri):
+   pastikan akunmu ber-role **Admin/Developer/Tester** di app. Biasanya
+   sudah bisa dipakai tanpa review setelah permission ditambahkan.
+5. Untuk **Advanced Access** (wajib bila Meta meminta): selesaikan
+   **Business Verification**, isi Privacy Policy URL, lalu ajukan review.
+   Ini yang membuat akses stabil untuk selamanya.
+6. Setelah ditambahkan, **generate token baru** lewat helper
+   (`http://127.0.0.1:8765`) — helper sudah meminta scope
+   `pages_read_user_content` + `pages_manage_engagement`. Token lama tidak
+   otomatis mendapat izin baru.
+
+Cek cepat setelah token baru masuk:
+
+```bash
+python - <<'PY'
+import json, urllib.parse, urllib.request
+from pathlib import Path
+cfg = dict(l.split('=', 1) for l in Path('tool/config.env').read_text().splitlines()
+          if '=' in l and not l.startswith('#'))
+tok = cfg['PAGE_ACCESS_TOKEN']
+d = json.load(urllib.request.urlopen(
+    'https://graph.facebook.com/v27.0/debug_token?'
+    + urllib.parse.urlencode({'input_token': tok, 'access_token': tok})))['data']
+print(d['scopes'])
+PY
+```
+
+Kalau `pages_read_user_content` muncul di daftar scope, `auto_reply.py`
+akan mulai mengisi `tool/replies_pending.md` otomatis.
+
 ## Catatan penting
 
 - App dalam mode **Development** cukup untuk Page milikmu sendiri — tidak perlu App Review.

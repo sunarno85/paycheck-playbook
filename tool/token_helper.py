@@ -20,7 +20,8 @@ from pathlib import Path
 
 APP_ID = "3183018081903193"
 PAGE_ID = "1541228159063639"
-SCOPES = "pages_show_list,pages_read_engagement,pages_manage_posts,read_insights"
+SCOPES = ("pages_show_list,pages_read_engagement,pages_manage_posts,read_insights,"
+          "pages_read_user_content,pages_manage_engagement")
 REDIRECT = "https://www.facebook.com/connect/login_success.html"
 ROOT = Path(__file__).resolve().parent.parent
 USER_TOKEN = Path.home() / "facebook_token"
@@ -177,7 +178,11 @@ async function pasteClipboard() {{
 <li>Pilih app <b>Paycheck Lab</b>.</li>
 <li><b>Get User Access Token</b> → centang <code>pages_show_list</code>,
 <code>pages_read_engagement</code>, <code>pages_manage_posts</code>,
-<code>read_insights</code>.</li>
+<code>read_insights</code>, <code>pages_read_user_content</code>,
+<code>pages_manage_engagement</code>.</li>
+<li>Kalau <code>pages_read_user_content</code> tidak muncul/tidak bisa dicentang,
+buka <b>App Review → Permissions and Features</b> di dashboard app lalu minta
+akses permission itu (lihat <code>tool/GET_TOKEN.md</code>).</li>
 <li><b>Generate Access Token</b> → izinkan → salin token.</li>
 </ul>
 <p class="small">Butuh token permanen? Business Suite →
