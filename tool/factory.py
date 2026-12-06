@@ -19,12 +19,14 @@ import subprocess
 import sys
 import urllib.parse
 import urllib.request
+from datetime import datetime, timezone
 from pathlib import Path
 
 HERE = Path(__file__).resolve().parent
 ROOT = HERE.parent
 CFG_FILE = HERE / "config.env"
 CONTENT = HERE / "content" / "reels.json"
+STATE = HERE / "content" / "reel_state.json"
 TMP = ROOT / "assets" / "_tmp"
 
 DEFAULTS = {
@@ -398,7 +400,19 @@ def publish(cfg, reel, video, yes=False):
         except json.JSONDecodeError:
             result = {"raw": r.stdout}
     log(f"hasil publish: {json.dumps(result, ensure_ascii=False)[:500]}")
-    return any(k in result for k in ("id", "video_id", "post_id")) and "error" not in result
+    ok = any(k in result for k in ("id", "video_id", "post_id")) and "error" not in result
+    if ok:
+        # Catat waktu publish supaya guard anti-duplikat tidak bergantung API.
+        try:
+            state = json.loads(STATE.read_text(encoding="utf-8")) if STATE.exists() else {}
+            state["last"] = reel.get("id") or state.get("last")
+            state["last_at"] = (datetime.now(timezone.utc)
+                                .replace(microsecond=0).isoformat()
+                                .replace("+00:00", "Z"))
+            STATE.write_text(json.dumps(state, indent=2) + "\n", encoding="utf-8")
+        except Exception as exc:
+            log(f"WARNING: gagal simpan state: {str(exc)[:120]}")
+    return ok
 
 
 def main():
