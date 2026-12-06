@@ -10,8 +10,8 @@ TOKEN = os.environ.get("PAGE_ACCESS_TOKEN", "")
 if not PAGE or not TOKEN:
     raise SystemExit("ERROR: PAGE_ID / PAGE_ACCESS_TOKEN kosong")
 
-BIO = ("Simple money moves for real life 💵 Budgeting, credit & savings tips for "
-       "US households. Educational only — not financial advice.")
+BIO = ("Your paycheck, explained in plain English. Budgets, credit & savings "
+       "for US households. Educational only — not financial advice.")
 WEBSITE = f"https://www.facebook.com/{PAGE}"
 
 

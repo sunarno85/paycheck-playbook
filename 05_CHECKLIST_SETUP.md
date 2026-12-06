@@ -8,10 +8,10 @@
    - ❌ Jangan pilih Bank, Investment Service, Financial Advisor, atau Credit Service.
 4. Username: coba `@paychecklab`, `@paychecklab`, `@thepaycheckplaybook`.
 5. Foto profil: logo sederhana (lingkaran hijau dongker + tulisan "PP" atau simbol $). Bisa dibuat di Canva.
-6. Cover 1640×924 px dengan teks: **"Simple money moves for real life."**
+6. Cover 1640×924 px dengan teks: **"Your paycheck, explained."**
 7. Bio/About (paste):
 
-> Simple money moves for real life 💵 Budgeting, credit & savings tips for US households. Educational only — not financial advice. 👇 Grab the free budget template.
+> Your paycheck, explained in plain English. Budgets, credit & savings for US households. Educational only — not financial advice.
 
 8. Tombol aksi: **Learn More / Sign Up** → arahkan ke link affiliate template (atau ke pinned post dulu kalau belum punya link).
 9. **Centang verifikasi Page** di Page Settings → General → Page verification (jika menu tersedia).

@@ -12,7 +12,7 @@
 7. Bio — paste ini:
 
 ```
-Simple money moves for real life 💵 Budgeting, credit & savings tips for US households. Educational only — not financial advice. 👇 Grab the free budget template.
+Your paycheck, explained in plain English. Budgets, credit & savings for US households. Educational only — not financial advice.
 ```
 
 8. Tombol aksi: **Learn More** → untuk sementara arahkan ke `https://www.facebook.com/` (nanti diganti link affiliate)
