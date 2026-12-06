@@ -108,9 +108,14 @@ def main():
                 break
             cid = c.get("id", "")
             msg = (c.get("message") or "").strip()
-            who = (c.get("from") or {}).get("name", "?")
+            author = c.get("from") or {}
+            who = author.get("name", "?")
             created = c.get("created_time", "")
             if not cid or cid in seen or not msg:
+                continue
+            # Jangan buat draf balasan untuk komentar yang ditulis Page sendiri.
+            if str(author.get("id", "")) == str(PAGE):
+                seen.add(cid)
                 continue
             try:
                 when = datetime.fromisoformat(created.replace("Z", "+00:00"))
