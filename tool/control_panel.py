@@ -130,10 +130,11 @@ def get_status():
     except Exception:
         out["scheduled"] = []
     bank = load_bank()
+    pending = pending_posts(bank)
     out["bank"] = {
         "total": len(bank),
         "used": sum(1 for p in bank if p.get("used")),
-        "next": [p["title"] for p in bank if not p.get("used")][:7],
+        "next": [p["title"] for p in pending][:7],
     }
     if TRACKER.exists():
         with TRACKER.open(newline="", encoding="utf-8") as fh:
@@ -174,9 +175,59 @@ def next_available_dates(count):
     return picked
 
 
+def scheduled_map():
+    """Peta message -> item terjadwal di Facebook (untuk rekonsiliasi)."""
+    out = {}
+    try:
+        data = api_get(f"{PAGE}/scheduled_posts",
+                       fields="id,message,scheduled_publish_time",
+                       limit=100).get("data", [])
+    except Exception:
+        return out
+    for item in data:
+        msg = (item.get("message") or "").strip()
+        if msg:
+            out[msg] = item
+    return out
+
+
+def reconcile_scheduled(bank):
+    """Tandai post bank yang sudah terjadwal di Facebook walau flag used hilang.
+
+    Post yang sempat dijadwalkan saat penyimpanan bank gagal bisa terjadwal
+    dua kali. Rekonsiliasi ini membuat bank mengikuti kondisi Facebook.
+    """
+    sched = scheduled_map()
+    changed = 0
+    for post in bank:
+        if post.get("used"):
+            continue
+        item = sched.get((post.get("message") or "").strip())
+        if not item:
+            continue
+        post["used"] = True
+        ts = item.get("scheduled_publish_time")
+        if ts:
+            when = datetime.fromtimestamp(ts, timezone.utc)
+            offset = timezone(timedelta(hours=et_offset(when.date())))
+            post["scheduled_at"] = when.astimezone(offset).isoformat()
+        post["post_id"] = item.get("id")
+        changed += 1
+    return changed
+
+
+def pending_posts(bank):
+    """Post yang belum dipakai dan belum ada di antrean terjadwal Facebook."""
+    sched = scheduled_map()
+    return [p for p in bank
+            if not p.get("used")
+            and (p.get("message") or "").strip() not in sched]
+
+
 def preview_batch():
     bank = load_bank()
-    pending = [p for p in bank if not p.get("used")][:3]
+    reconcile_scheduled(bank)
+    pending = pending_posts(bank)[:3]
     days = next_available_dates(len(pending))
     return {"message": f"{len(pending)} konten siap dijadwalkan",
             "results": [{"id": p["id"], "title": p["title"],
@@ -186,7 +237,10 @@ def preview_batch():
 
 def schedule_next_batch():
     bank = load_bank()
-    pending = [p for p in bank if not p.get("used")][:3]
+    added = reconcile_scheduled(bank)
+    if added:
+        print(f"Rekonsiliasi: {added} post sudah terjadwal di Facebook.")
+    pending = pending_posts(bank)[:3]
     if not pending:
         return {"ok": False, "message": "Bank konten habis."}
     days = next_available_dates(len(pending))
