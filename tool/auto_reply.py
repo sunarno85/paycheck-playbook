@@ -123,10 +123,16 @@ def main():
     if drafts:
         now = datetime.now(timezone(timedelta(hours=7))).strftime("%Y-%m-%d %H:%M WIB")
         lines = [f"# Draf balasan — {now}", "",
-                 "Salin manual di aplikasi Facebook (izin balas Page butuh App Review).", ""]
+                 "Salin manual di aplikasi Facebook (izin balas Page butuh App Review).",
+                 "Hapus baris yang sudah dibalas.", ""]
         for who, msg, reply in drafts:
             lines += [f"- **{who}:** {msg}", f"  Balas: {reply}", ""]
-        DRAFTS.write_text("\n".join(lines) + "\n", encoding="utf-8")
+        # Jangan timpa draf lama: workflow jalan tiap 6 jam dan balasan dikirim manual.
+        prev = DRAFTS.read_text(encoding="utf-8") if DRAFTS.exists() else ""
+        body = "\n".join(lines) + "\n"
+        if prev.strip():
+            body += "\n---\n\n" + prev
+        DRAFTS.write_text(body, encoding="utf-8")
     STATE.write_text(json.dumps({"ids": sorted(seen)}, indent=2) + "\n", encoding="utf-8")
     print(f"selesai: {len(drafts)} draf baru, {len(seen)} komentar tercatat")
 
