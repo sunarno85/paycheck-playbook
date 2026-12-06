@@ -121,6 +121,12 @@ jobs:
         if: steps.next.outputs.code != ''
         run: python tool/factory.py publish ${{ steps.next.outputs.code }} --yes
 
+      # Reel tetap terhitung sukses walau penautan ke post teks gagal.
+      - name: Tautkan Reel ke post teks
+        if: steps.next.outputs.code != ''
+        continue-on-error: true
+        run: python tool/link_reels.py --reel ${{ steps.next.outputs.code }}
+
       - name: Simpan state
         if: steps.next.outputs.code != ''
         env:

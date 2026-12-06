@@ -16,6 +16,7 @@ assets/_tmp/
 *.log
 *.pid
 .DS_Store
+tool/content/last_publish.json
 
 *.pyc
 *.log

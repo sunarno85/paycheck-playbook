@@ -27,6 +27,7 @@ ROOT = HERE.parent
 CFG_FILE = HERE / "config.env"
 CONTENT = HERE / "content" / "reels.json"
 STATE = HERE / "content" / "reel_state.json"
+LAST = HERE / "content" / "last_publish.json"
 TMP = ROOT / "assets" / "_tmp"
 
 DEFAULTS = {
@@ -415,6 +416,17 @@ def publish(cfg, reel, video, yes=False):
             STATE.write_text(json.dumps(state, indent=2) + "\n", encoding="utf-8")
         except Exception as exc:
             log(f"WARNING: gagal simpan state: {str(exc)[:120]}")
+        # Simpan hasil publish supaya langkah penautan post teks bisa
+        # memakai post_id langsung (lebih andal daripada cocok caption).
+        try:
+            LAST.write_text(json.dumps({
+                "reel": reel.get("id"),
+                "post_id": result.get("post_id") or result.get("id") or "",
+                "at": (datetime.now(timezone.utc).replace(microsecond=0)
+                       .isoformat().replace("+00:00", "Z")),
+            }, indent=2) + "\n", encoding="utf-8")
+        except Exception as exc:
+            log(f"WARNING: gagal simpan hasil publish: {str(exc)[:120]}")
     return ok
 
 
