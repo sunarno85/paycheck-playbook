@@ -76,22 +76,44 @@ def main():
     if not dbg.get("is_valid"):
         print("ERROR: token Facebook tidak valid / sudah kedaluwarsa.")
         return 1
-    print("Token user valid. Scope:", ",".join(dbg.get("scopes", [])))
+    token_type = (dbg.get("type") or "?").upper()
+    print("Token valid. Tipe:", token_type,
+          "| Scope:", ",".join(dbg.get("scopes", [])) or "-")
 
     cfg = read_cfg()
-    page_id = cfg.get("PAGE_ID", "")
-    try:
-        accounts = api("me/accounts", fields="id,name,access_token",
-                       access_token=token).get("data", [])
-    except Exception as exc:
-        print(f"ERROR: gagal ambil Page: {str(exc)[:160]}")
-        return 1
-    page = next((a for a in accounts if a.get("id") == page_id), None)
-    if not page:
-        page = next((a for a in accounts
-                     if a.get("name", "").lower() == "paycheck playbook"), None)
+    page_id = cfg.get("PAGE_ID", "") or "1541228159063639"
+    page = None
+
+    # Token yang ditempel sudah berupa Page token untuk Page ini.
+    if token_type == "PAGE" and str(dbg.get("profile_id", "")) == str(page_id):
+        page = {"id": page_id, "name": "", "access_token": token}
+
+    # Token user / system user: ambil Page token dari /me/accounts.
+    if page is None:
+        try:
+            accounts = api("me/accounts", fields="id,name,access_token",
+                           limit="100", access_token=token).get("data", [])
+        except Exception as exc:
+            accounts = []
+            print("Info: /me/accounts gagal:", str(exc)[:140])
+        page = next((a for a in accounts if str(a.get("id")) == str(page_id)), None)
+        if not page:
+            page = next((a for a in accounts
+                         if a.get("name", "").lower() == "paycheck playbook"), None)
+
+    # Token system user kadang tidak muncul di /me/accounts; coba langsung.
+    if page is None or not page.get("access_token"):
+        try:
+            direct = api(page_id, fields="id,name,access_token",
+                         access_token=token)
+            if direct.get("access_token"):
+                page = direct
+        except Exception as exc:
+            print("Info: akses langsung ke Page gagal:", str(exc)[:140])
+
     if not page or not page.get("access_token"):
-        print("ERROR: Page Paycheck Playbook tidak ditemukan di akun ini.")
+        print("ERROR: Page Paycheck Playbook tidak ditemukan / tidak bisa diakses.")
+        print("Pastikan akun ini admin Page dan izin pages_show_list disetujui.")
         return 1
 
     page_token = page["access_token"]
@@ -100,6 +122,9 @@ def main():
                    access_token=page_token).get("data", {})
     except Exception:
         pdbg = {}
+    if pdbg and not pdbg.get("is_valid"):
+        print("ERROR: Page token yang didapat tidak valid.")
+        return 1
     expires = pdbg.get("expires_at") or 0
     if expires:
         days = (datetime.fromtimestamp(expires, timezone.utc) -
@@ -110,7 +135,17 @@ def main():
     else:
         print("Page token tidak menunjukkan tanggal kedaluwarsa.")
 
-    cfg["PAGE_ID"] = page["id"]
+    # Uji baca Page dengan token final sebelum menyimpan.
+    try:
+        checked = api(page_id, fields="id,name", access_token=page_token)
+    except Exception as exc:
+        print("ERROR: Page token tidak bisa membaca Page:", str(exc)[:140])
+        return 1
+    if str(checked.get("id", "")) != str(page_id):
+        print("ERROR: token mengarah ke Page lain:", checked.get("id"))
+        return 1
+
+    cfg["PAGE_ID"] = page_id
     cfg["PAGE_ACCESS_TOKEN"] = page_token
     write_cfg(cfg)
     cfg_env = os.environ.copy()
@@ -123,7 +158,7 @@ def main():
         print("ERROR: gagal update GitHub secret:", (r.stderr or r.stdout)[-160:])
         return 1
     print("Selesai: config.env + GitHub secret PAGE_ACCESS_TOKEN diperbarui.")
-    print("Page:", page.get("name"), page.get("id"))
+    print("Page:", checked.get("name") or page.get("name") or "-", page_id)
     return 0
 
 
