@@ -789,5 +789,41 @@
       "calendar"
     ],
     "caption": "A deductible is a bill you can plan for.\n\n• Look up your plan's deductible.\n• Divide it by twelve.\n• Set that amount aside monthly.\n• Care feels different when the cash is ready.\n\nDo you plan for yours? 👇\n\nShare this with someone who needs it.\n\nFor educational purposes only. Not financial advice.\n\n#PersonalFinance #MoneyTips #USMoney"
+  },
+  "R50": {
+    "id": "R50",
+    "title": "7 money habits",
+    "vo": "Seven money habits that quietly change your life. One: pay yourself first, even ten dollars. Two: automate the transfer so you never see it. Three: check your balance before you spend, not after. Four: wait twenty-four hours on any purchase over fifty dollars. Five: pay the statement balance in full. Six: review one subscription every week. Seven: track your net worth, not your salary. Pick one habit. Run it for thirty days. For educational purposes only. Not financial advice.",
+    "overlays": [
+      "Pay yourself first",
+      "Automate the transfer",
+      "Wait 24 hours",
+      "Pay statement in full"
+    ],
+    "stock_queries": [
+      "writing budget",
+      "phone banking app",
+      "planning calendar"
+    ],
+    "caption": "7 money habits that quietly change your life. Save this list.\n\nPick one and run it for 30 days. Small habits compound.\n\nShare this with someone building their first budget.\n\nFor educational purposes only. Not financial advice.\n\n#MoneyHabits #PersonalFinance #Budgeting #USMoney",
+    "manual": true
+  },
+  "R51": {
+    "id": "R51",
+    "title": "The $1 to $26 challenge",
+    "vo": "Here's a savings challenge that starts tiny. Week one, save one dollar. Week two, save two. Add one dollar each week. By week twenty-six, you've saved three hundred fifty-one dollars. Flip it if you want: start at twenty-six and count down. The amount matters less than the streak. For educational purposes only. Not financial advice.",
+    "overlays": [
+      "Week 1: $1",
+      "Week 26: $26",
+      "Total: $351",
+      "Consistency beats size"
+    ],
+    "stock_queries": [
+      "coins jar",
+      "saving money",
+      "calendar weeks"
+    ],
+    "caption": "The $1 to $26 challenge: $351 saved in 26 weeks. Save this.\n\nWeek 1: $1. Week 2: $2. Add a dollar each week — or flip it if money is tight.\n\nShare this with someone starting their savings fund.\n\nFor educational purposes only. Not financial advice.\n\n#SavingsChallenge #SavingMoney #PersonalFinance #USMoney",
+    "manual": true
   }
 }

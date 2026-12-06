@@ -405,7 +405,10 @@ def publish(cfg, reel, video, yes=False):
         # Catat waktu publish supaya guard anti-duplikat tidak bergantung API.
         try:
             state = json.loads(STATE.read_text(encoding="utf-8")) if STATE.exists() else {}
-            state["last"] = reel.get("id") or state.get("last")
+            # Reel "manual" (dipublikasi di luar antrean) tidak boleh menggeser
+            # penanda antrean; cukup perbarui last_at untuk guard anti-duplikat.
+            if not reel.get("manual"):
+                state["last"] = reel.get("id") or state.get("last")
             state["last_at"] = (datetime.now(timezone.utc)
                                 .replace(microsecond=0).isoformat()
                                 .replace("+00:00", "Z"))

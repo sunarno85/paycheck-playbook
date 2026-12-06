@@ -43,6 +43,10 @@ jobs:
           scripts = json.loads(pathlib.Path('tool/content/reels.json').read_text())
           nxt = 'R' + str(int(state['last'][1:]) + 1)
 
+          # Skrip "manual" tayang di luar antrean harian — jangan ikut dipilih.
+          while scripts.get(nxt, {}).get('manual'):
+              nxt = 'R' + str(int(nxt[1:]) + 1)
+
           # Jangan publish 2 Reel berdekatan. Utamakan timestamp lokal
           # (ditulis factory.py saat publish sukses); API hanya fallback.
           try:
