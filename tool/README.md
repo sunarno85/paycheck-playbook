@@ -1,6 +1,6 @@
 # Content Factory
 
-Mesin untuk membuat dan (opsional) mempublish Reels "Paycheck Playbook".
+Mesin untuk membuat dan (opsional) mempublish Reels "Paycheck Lab".
 
 > ⚠️ Di perangkat dengan storage < 1,2 GB, jalankan lewat **GitHub Actions** — lihat `../CLOUD.md`. Kode tool-nya tetap sama.
 

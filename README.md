@@ -43,7 +43,7 @@ Baca `tool/README.md` dan `tool/GET_TOKEN.md` untuk token Page & kunci Pexels. `
 ## Status saat ini
 
 - Repo: **https://github.com/sunarno85/paycheck-playbook** (`config.env` sengaja tidak ikut).
-- Page: **Paycheck Playbook** / `@paycheckplaybookus` — aktif.
+- Page: **Paycheck Lab** / `@paychecklab` — aktif.
 - **15 Reels sudah tayang** memakai footage stok asli (Pixabay), caption + hashtag lengkap. Versi lama ber-background solid sudah dihapus; R13 sudah dirender ulang dengan pipeline anti-terpotong.
 - Token Page, `PAGE_ID`, dan API key tersimpan lokal di `tool/config.env` (`600`) dan GitHub Secrets.
 - Workflow build + publish sudah aktif di tab **Actions**.

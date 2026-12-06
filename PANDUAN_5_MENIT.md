@@ -3,10 +3,10 @@
 ## A. Buat Page Facebook (3 menit)
 
 1. Buka **https://www.facebook.com/pages/create/**
-2. Nama Page: `Paycheck Playbook`
+2. Nama Page: `Paycheck Lab`
 3. Kategori: **Digital Creator** (kalau ada, tambahkan **Finance** sebagai kedua)
    - ❌ Jangan pilih Bank / Investment Service / Financial Advisor
-4. Username: coba `@paycheckplaybookus` (kalau terpakai: `@thepaycheckplaybook`)
+4. Username: coba `@paychecklab` (kalau terpakai: `@thepaycheckplaybook`)
 5. Foto profil: `assets/logo.svg`
 6. Cover: `assets/cover.svg`
 7. Bio — paste ini:
@@ -44,7 +44,7 @@ Tanpa Pexels key tool tetap jalan (pakai background warna). Tanpa token, tool te
 
 ## D. Jalankan (1 menit)
 
-1. Tab **Actions** → klik **Build Paycheck Playbook Reels**
+1. Tab **Actions** → klik **Build Paycheck Lab Reels**
 2. Klik **Run workflow**
 3. Isi:
    - `reel`: `R1`

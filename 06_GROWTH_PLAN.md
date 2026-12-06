@@ -1,4 +1,4 @@
-# Rencana Pertumbuhan — Paycheck Playbook
+# Rencana Pertumbuhan — Paycheck Lab
 
 Tujuan: **mudah ditemukan** dan **ramai secara organik**. Tidak ada beli follower, engagement pod, atau konten orang lain.
 
@@ -18,7 +18,7 @@ Situs: **https://sunarno85.github.io/paycheck-playbook/**
 
 Buka Page → **Edit Page Info** / **Settings** (tidak bisa lewat Graph API karena token belum punya `pages_manage_metadata`).
 
-- **Username:** `@paycheckplaybookus` (sudah aktif).
+- **Username:** `@paychecklab` (sudah aktif).
 - **Bio / About** — salin:
   ```text
   Practical money habits for US paychecks. Budgeting, savings, credit, debt, and retirement — explained simply. For educational purposes only. Not financial advice.

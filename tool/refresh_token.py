@@ -99,7 +99,7 @@ def main():
         page = next((a for a in accounts if str(a.get("id")) == str(page_id)), None)
         if not page:
             page = next((a for a in accounts
-                         if a.get("name", "").lower() == "paycheck playbook"), None)
+                         if a.get("name", "").lower() == "paycheck lab"), None)
 
     # Token system user kadang tidak muncul di /me/accounts; coba langsung.
     if page is None or not page.get("access_token"):
@@ -112,7 +112,7 @@ def main():
             print("Info: akses langsung ke Page gagal:", str(exc)[:140])
 
     if not page or not page.get("access_token"):
-        print("ERROR: Page Paycheck Playbook tidak ditemukan / tidak bisa diakses.")
+        print("ERROR: Page Paycheck Lab tidak ditemukan / tidak bisa diakses.")
         print("Pastikan akun ini admin Page dan izin pages_show_list disetujui.")
         return 1
 

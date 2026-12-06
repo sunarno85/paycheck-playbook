@@ -1,5 +1,5 @@
 #!/data/data/com.termux/files/usr/bin/bash
-# Tunggu sampai Page "Paycheck Playbook" muncul, lalu lanjutkan semuanya otomatis.
+# Tunggu sampai Page "Paycheck Lab" muncul, lalu lanjutkan semuanya otomatis.
 set -euo pipefail
 
 ROOT="$(cd "$(dirname "$0")/.." && pwd)"
@@ -19,7 +19,7 @@ try:
 except Exception:
     sys.exit(0)
 for p in d.get("data", []):
-    if "paycheck playbook" in p.get("name", "").lower():
+    if "paycheck lab" in p.get("name", "").lower():
         print(p["id"], p.get("access_token", ""))
         break
 ' 2>/dev/null || true)

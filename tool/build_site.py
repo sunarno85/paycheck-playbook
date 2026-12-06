@@ -14,8 +14,8 @@ BANK = ROOT / "content" / "bank.json"
 REELS = ROOT / "tool" / "content" / "reels.json"
 REEL_STATE = ROOT / "tool" / "content" / "reel_state.json"
 BASE = "https://sunarno85.github.io/paycheck-playbook"
-FB = "https://www.facebook.com/paycheckplaybookus"
-SITE_TITLE = "Paycheck Playbook — Practical US Money Tips"
+FB = "https://www.facebook.com/paychecklab"
+SITE_TITLE = "Paycheck Lab — Practical US Money Tips"
 DESC = "Short, practical money habits for US paychecks: budgeting, savings, credit, debt and retirement. For educational purposes only. Not financial advice."
 E = html.escape
 
@@ -30,7 +30,7 @@ def shell(title, description, body, url, image=f"{BASE}/icon.png"):
 <meta name="description" content="{E(description)}">
 <link rel="canonical" href="{E(url)}">
 <meta property="og:type" content="article">
-<meta property="og:site_name" content="Paycheck Playbook">
+<meta property="og:site_name" content="Paycheck Lab">
 <meta property="og:title" content="{E(title)}">
 <meta property="og:description" content="{E(description)}">
 <meta property="og:url" content="{E(url)}">
@@ -45,13 +45,13 @@ a{{color:#8FE3D0}} h1{{font-size:26px;line-height:1.25;margin:0 0 10px}} h2{{fon
 footer{{margin-top:40px;color:#A9C9C5;font-size:13px;border-top:1px solid #25615f;padding-top:16px}}
 </style>
 <script type="application/ld+json">
-{json.dumps({"@context":"https://schema.org","@type":"Organization","name":"Paycheck Playbook","url":BASE,"sameAs":[FB]}, ensure_ascii=False)}
+{json.dumps({"@context":"https://schema.org","@type":"Organization","name":"Paycheck Lab","url":BASE,"sameAs":[FB]}, ensure_ascii=False)}
 </script>
 </head>
 <body>
 <nav><a href="{BASE}/">Home</a><a href="{FB}">Facebook</a><a href="{BASE}/reels.html">Reels</a></nav>
 {body}
-<footer>© {datetime.now(timezone.utc).year} Paycheck Playbook · For educational purposes only. Not financial advice.</footer>
+<footer>© {datetime.now(timezone.utc).year} Paycheck Lab · For educational purposes only. Not financial advice.</footer>
 </body>
 </html>
 """
@@ -63,13 +63,13 @@ def slug(text):
 
 
 def post_page(post):
-    title = f"{post['title']} — Paycheck Playbook"
+    title = f"{post['title']} — Paycheck Lab"
     desc = (post["message"].split("\n")[0])[:155]
     url = f"{BASE}/p/{post['id']}-{slug(post['title'])}.html"
     body = (f"<article><h1>{E(post['title'])}</h1>"
-            f"<div class='meta'>Paycheck Playbook · US money tips</div>"
+            f"<div class='meta'>Paycheck Lab · US money tips</div>"
             f"<div class='card post'>{E(post['message'])}</div>"
-            f"<p><a href='{FB}'>Follow @paycheckplaybookus on Facebook →</a></p></article>")
+            f"<p><a href='{FB}'>Follow @paychecklab on Facebook →</a></p></article>")
     return url, shell(title, desc, body, url)
 
 
@@ -96,7 +96,7 @@ def main():
     for post in bank[:60]:
         url, _ = post_page(post)
         items.append(f"<div class='card'><a href='{E(url)}'>{E(post['title'])}</a></div>")
-    body = ("<h1>Paycheck Playbook</h1>"
+    body = ("<h1>Paycheck Lab</h1>"
             "<p>Practical money habits for US paychecks — budgeting, savings, "
             "credit, debt, and retirement. Short posts you can actually use.</p>"
             f"<p><a href='{FB}'><b>Follow on Facebook →</b></a></p>"
@@ -115,7 +115,7 @@ def main():
             continue
         rlines.append(f"<div class='card'><b>{E(reel['title'])}</b><p>{E((reel.get('caption') or '').split(chr(10))[0])}</p></div>")
     (DOCS / "reels.html").write_text(
-        shell("Reels — Paycheck Playbook", DESC,
+        shell("Reels — Paycheck Lab", DESC,
               "<h1>Reels</h1>" + "".join(rlines) + f"<p><a href='{FB}'>Watch on Facebook →</a></p>",
               f"{BASE}/reels.html"), encoding="utf-8")
 

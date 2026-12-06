@@ -5,7 +5,7 @@ Ini **cara resmi Meta Graph API** — tidak perlu password Facebook dan tidak pe
 ## 1. Buat Meta App
 
 1. Buka https://developers.facebook.com/apps/
-2. **Create App** → pilih tipe **Business** → nama: `Paycheck Playbook Bot` → Create.
+2. **Create App** → pilih tipe **Business** → nama: `Paycheck Lab Bot` → Create.
 3. Di App Dashboard → **Settings → Basic**, catat **App ID** dan **App Secret** (rahasia).
 
 ## 2. Dapatkan User Token dengan izin Page
@@ -35,12 +35,12 @@ Catat nilai `access_token` yang baru (berlaku ±60 hari).
 curl -s "https://graph.facebook.com/me/accounts?fields=id,name,access_token&access_token=LONG_LIVED_TOKEN"
 ```
 
-Dari hasilnya, pilih entri dengan nama **Paycheck Playbook**:
+Dari hasilnya, pilih entri dengan nama **Paycheck Lab**:
 
 ```json
 {
   "data": [
-    { "id": "123456789", "name": "Paycheck Playbook", "access_token": "EAA..." }
+    { "id": "123456789", "name": "Paycheck Lab", "access_token": "EAA..." }
   ]
 }
 ```

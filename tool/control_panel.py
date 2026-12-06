@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Paycheck Playbook Control Panel — dashboard lokal (Python stdlib saja)."""
+"""Paycheck Lab Control Panel — dashboard lokal (Python stdlib saja)."""
 import csv
 import json
 import mimetypes

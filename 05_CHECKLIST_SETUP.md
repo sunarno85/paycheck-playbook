@@ -3,10 +3,10 @@
 ## A. Buat Page
 
 1. Facebook → **Create → Page**.
-2. Nama: **Paycheck Playbook**. Kalau sudah dipakai: `Paycheck Playbook US`, `PaycheckPlaybook`, atau `The Paycheck Playbook`.
+2. Nama: **Paycheck Lab**. Kalau sudah dipakai: `Paycheck Lab US`, `PaycheckLab`, atau `The Paycheck Lab`.
 3. Kategori utama: **Digital Creator / Blogger**. Tambahkan **Finance** sebagai kategori kedua kalau tersedia.
    - ❌ Jangan pilih Bank, Investment Service, Financial Advisor, atau Credit Service.
-4. Username: coba `@paycheckplaybook`, `@paycheckplaybookus`, `@thepaycheckplaybook`.
+4. Username: coba `@paychecklab`, `@paychecklab`, `@thepaycheckplaybook`.
 5. Foto profil: logo sederhana (lingkaran hijau dongker + tulisan "PP" atau simbol $). Bisa dibuat di Canva.
 6. Cover 1640×924 px dengan teks: **"Simple money moves for real life."**
 7. Bio/About (paste):

@@ -24,7 +24,7 @@ REPO="paycheck-playbook"
 echo "Owner: $OWNER | Repo: $REPO"
 
 CREATE=$(curl -sS "${HDR[@]}" -X POST "$API/user/repos" \
-  -d '{"name":"paycheck-playbook","private":false,"description":"Paycheck Playbook - US personal finance Facebook automation"}')
+  -d '{"name":"paycheck-playbook","private":false,"description":"Paycheck Lab - US personal finance Facebook automation"}')
 if printf '%s' "$CREATE" | grep -q '"full_name"'; then
   echo "Repo berhasil dibuat."
 elif printf '%s' "$CREATE" | grep -qi 'already exists'; then

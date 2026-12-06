@@ -1,11 +1,11 @@
-# 00 — Strategi: "Paycheck Playbook" (Target AS)
+# 00 — Strategi: "Paycheck Lab" (Target AS)
 
 ## 1. Keputusan inti
 
 | Item | Keputusan |
 |---|---|
 | Niche | **Personal finance praktis untuk pekerja Amerika** (budget, credit score, debt, savings, 401k) |
-| Nama Page | **Paycheck Playbook** (cadangan: *WalletWise US*, *Money Made Simple US*) |
+| Nama Page | **Paycheck Lab** (cadangan: *WalletWise US*, *Money Made Simple US*) |
 | Positioning | "Money tips tanpa jargon. Buat orang gaji bulanan, bukan buat orang kaya." |
 | Negara | Amerika Serikat (utama), Kanada & UK sebagai bonus |
 | Bahasa | Inggris, nada conversational, tanpa jargon berat |

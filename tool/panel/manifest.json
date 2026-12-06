@@ -1,7 +1,7 @@
 {
-  "name": "Paycheck Playbook Control Panel",
+  "name": "Paycheck Lab Control Panel",
   "short_name": "Paycheck PP",
-  "description": "Panel kontrol konten, jadwal, dan Insights Paycheck Playbook.",
+  "description": "Panel kontrol konten, jadwal, dan Insights Paycheck Lab.",
   "start_url": "/",
   "scope": "/",
   "display": "standalone",

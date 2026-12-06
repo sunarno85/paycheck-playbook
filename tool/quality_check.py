@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Gerbang kualitas konten dan video Paycheck Playbook.
+"""Gerbang kualitas konten dan video Paycheck Lab.
 
 Dijalankan sebelum build/publish. Gagal (exit 1) kalau ada:
 - post/Reel duplikat

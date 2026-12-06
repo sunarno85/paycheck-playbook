@@ -2,7 +2,7 @@
 
 ## Pinned post (pasang di hari pertama)
 
-> 👋 Welcome to Paycheck Playbook.
+> 👋 Welcome to Paycheck Lab.
 >
 > I'm here for one thing: making money feel less confusing if you're a working person in the US.
 >
@@ -84,7 +84,7 @@ For educational purposes only. Not financial advice.
 
 ## Pitch sponsor (setelah 5–10k followers)
 
-> Hi [Name] — I run Paycheck Playbook, a US personal-finance page with [X] followers and an average of [Y] views per Reel (audience: 25–44, mostly US).
+> Hi [Name] — I run Paycheck Lab, a US personal-finance page with [X] followers and an average of [Y] views per Reel (audience: 25–44, mostly US).
 >
 > I'd love to create a 30–40s Reel + carousel featuring [Product]. What I include:
 > • Original voice-over + stock footage + on-screen text

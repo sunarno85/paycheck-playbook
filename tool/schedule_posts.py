@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Publish welcome post + schedule 7 text posts untuk Paycheck Playbook."""
+"""Publish welcome post + schedule 7 text posts untuk Paycheck Lab."""
 import json
 import sys
 import urllib.error
@@ -20,7 +20,7 @@ for line in (ROOT / "tool" / "config.env").read_text(encoding="utf-8").splitline
         cfg[k.strip()] = v.strip().strip('"').strip("'")
 PAGE, TOKEN = cfg["PAGE_ID"], cfg["PAGE_ACCESS_TOKEN"]
 
-WELCOME = """👋 Welcome to Paycheck Playbook.
+WELCOME = """👋 Welcome to Paycheck Lab.
 
 I'm here for one thing: making money feel less confusing if you're a working person in the US.
 

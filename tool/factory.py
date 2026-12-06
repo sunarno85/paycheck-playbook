@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """
-Paycheck Playbook content factory.
+Paycheck Lab content factory.
 
 Commands:
   python factory.py check

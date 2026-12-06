@@ -107,9 +107,20 @@ def index() -> bytes:
 Token tidak dikirim ke mana pun selain Facebook Graph API.</p>
 
 <div class="card">
+<h2>Token sudah aktif? Perpanjang dulu</h2>
+<p class="small">Token dari Explorer hanya berlaku ±1 hari. Kalau token sudah masuk,
+segera perpanjang agar Reel harian tidak berhenti:</p>
+<button type="button" class="alt" onclick="copyToken()">1. Copy token aktif</button>
+<a class="btn" href="https://developers.facebook.com/tools/debug/accesstoken/" target="_blank" rel="noopener">2. Buka Access Token Debugger</a>
+<p class="small">Di Debugger: tempel token → <b>Debug</b> → scroll ke bawah →
+tap <b>Extend Access Token</b> → copy token baru → tempel di kotak bawah →
+<b>Simpan &amp; aktifkan token</b>.</p>
+</div>
+
+<div class="card">
 <h2>1. Buka izin Facebook</h2>
 <a class="btn" href="{oauth}" target="_blank" rel="noopener">Buka halaman izin</a>
-<p class="small">Login dengan akun Facebook yang menjadi <b>admin Page Paycheck Playbook</b>.
+<p class="small">Login dengan akun Facebook yang menjadi <b>admin Page Paycheck Lab</b>.
 Setujui semua izin yang diminta.</p>
 </div>
 
@@ -132,6 +143,18 @@ placeholder="Tempel URL redirect atau token di sini..."></textarea>
 <p class="small">Kalau tombol clipboard tidak bekerja, tekan lama di kotak lalu pilih
 <b>Paste</b>.</p>
 <script>
+async function copyToken() {{
+  try {{
+    const r = await fetch('/token', {{cache: 'no-store'}});
+    if (!r.ok) throw new Error('no token');
+    const text = (await r.text()).trim();
+    await navigator.clipboard.writeText(text);
+    alert('Token disalin. Buka Access Token Debugger, tempel di kotak Access Token, lalu Debug → Extend Access Token.');
+  }} catch (err) {{
+    alert('Gagal menyalin token. Pastikan token sudah tersimpan, lalu coba lagi.');
+  }}
+}}
+
 async function pasteClipboard() {{
   const box = document.querySelector('textarea[name=token]');
   try {{
@@ -151,7 +174,7 @@ async function pasteClipboard() {{
 <p class="small">Coba jalur kedua ini, lalu tempel tokennya di kotak atas:</p>
 <a class="alt btn" href="{html.escape(EXPLORER_URL, quote=True)}" target="_blank" rel="noopener">Buka Graph API Explorer</a>
 <ul class="small">
-<li>Pilih app <b>Paycheck Playbook</b>.</li>
+<li>Pilih app <b>Paycheck Lab</b>.</li>
 <li><b>Get User Access Token</b> → centang <code>pages_show_list</code>,
 <code>pages_read_engagement</code>, <code>pages_manage_posts</code>,
 <code>read_insights</code>.</li>
@@ -192,7 +215,23 @@ class Handler(BaseHTTPRequestHandler):
         self.wfile.write(data)
 
     def do_GET(self) -> None:
-        if self.path.split("?", 1)[0] not in ("/", "/index.html"):
+        path = self.path.split("?", 1)[0]
+        if path == "/token":
+            if not USER_TOKEN.exists():
+                self.send_error(404)
+                return
+            data = USER_TOKEN.read_text(encoding="utf-8").strip().encode("utf-8")
+            if not data:
+                self.send_error(404)
+                return
+            self.send_response(200)
+            self.send_header("Content-Type", "text/plain; charset=utf-8")
+            self.send_header("Content-Length", str(len(data)))
+            self.send_header("Cache-Control", "no-store")
+            self.end_headers()
+            self.wfile.write(data)
+            return
+        if path not in ("/", "/index.html"):
             self.send_error(404)
             return
         self.send_html(200, index())

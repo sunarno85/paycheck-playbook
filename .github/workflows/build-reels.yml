@@ -1,4 +1,4 @@
-name: Build Paycheck Playbook Reels
+name: Build Paycheck Lab Reels
 
 on:
   workflow_dispatch:

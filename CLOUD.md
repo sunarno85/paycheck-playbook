@@ -22,7 +22,7 @@ Kalau belum mau publish otomatis, `PAGE_ID` dan token boleh dikosongkan dulu.
 
 ## 3. Jalankan
 
-**Actions → Build Paycheck Playbook Reels → Run workflow**
+**Actions → Build Paycheck Lab Reels → Run workflow**
 - `reel`: `R1` untuk coba, atau `all` untuk 12 video.
 - `publish`: **centang hanya kalau token sudah valid dan kamu siap tayang**.
 
