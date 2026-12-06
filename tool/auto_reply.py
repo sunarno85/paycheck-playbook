@@ -15,8 +15,9 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parent.parent
 CFG = ROOT / "tool" / "config.env"
 STATE = ROOT / "content" / "replied_comments.json"
-DRAFTS = ROOT / "tool" / "replies_queue.md"
+DRAFTS = ROOT / "tool" / "replies_pending.md"
 LIMIT = 10
+SPLIT_URL = "https://sunarno85.github.io/paycheck-playbook/split-sheet.html"
 
 cfg = {}
 if CFG.exists():
@@ -31,6 +32,12 @@ if not PAGE or not TOKEN:
     raise SystemExit("ERROR: PAGE_ID / PAGE_ACCESS_TOKEN tidak ada")
 
 TEMPLATES = {
+    "split": [
+        f"Sent — here's the one-page Paycheck Split Sheet: {SPLIT_URL} "
+        "Start with your take-home pay, then fill 50/30/20. Educational only, not financial advice.",
+        f"Here you go: {SPLIT_URL} — one page, five minutes on payday. "
+        "Educational only, not financial advice.",
+    ],
     "question": [
         "Great question — I'm planning a post on exactly this. Hit Follow so you don't miss it.",
         "Good question! I'll break it down in an upcoming post. Save the page to catch it.",
@@ -63,7 +70,9 @@ def api(path, **params):
 
 def pick(message, ident):
     low = message.lower()
-    if "?" in message or any(w in low for w in ("how ", "what ", "why ", "should i")):
+    if "split" in low:
+        key = "split"
+    elif "?" in message or any(w in low for w in ("how ", "what ", "why ", "should i")):
         key = "question"
     elif any(w in low for w in ("thank", "appreciate", "helpful")):
         key = "thanks"

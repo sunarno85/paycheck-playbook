@@ -96,13 +96,41 @@ def main():
     for post in bank[:60]:
         url, _ = post_page(post)
         items.append(f"<div class='card'><a href='{E(url)}'>{E(post['title'])}</a></div>")
+    split_url = f"{BASE}/split-sheet.html"
+    split_png = DOCS / "split-sheet.png"
+    if not split_png.exists():
+        raise SystemExit("ERROR: docs/split-sheet.png belum ada. "
+                         "Jalankan: python tool/make_split_sheet.py")
     body = ("<h1>Paycheck Lab</h1>"
             "<p>Practical money habits for US paychecks — budgeting, savings, "
             "credit, debt, and retirement. Short posts you can actually use.</p>"
             f"<p><a href='{FB}'><b>Follow on Facebook →</b></a></p>"
+            f"<p><a href='{split_url}'><b>Free: The 1-Page Paycheck Split →</b></a></p>"
             "<h2>Latest posts</h2>" + "".join(items))
     (DOCS / "index.html").write_text(
         shell(SITE_TITLE, DESC, body, f"{BASE}/"), encoding="utf-8")
+
+    # One-page split sheet (fulfills the pinned post's "comment SPLIT" offer).
+    (DOCS / "split-sheet.html").write_text(
+        shell(
+            "The 1-Page Paycheck Split — Paycheck Lab",
+            "A free one-page paycheck split sheet: take-home pay, 50/30/20, "
+            "and a five-step payday checklist. Educational only.",
+            "<article><h1>The 1-Page Paycheck Split</h1>"
+            "<p>Fill in your take-home pay, split it 50/30/20, and run the "
+            "five-step payday checklist. Free, no email required.</p>"
+            "<p><img src='/split-sheet.png' alt='Paycheck Lab one-page paycheck "
+            "split sheet' style='width:100%;height:auto;border-radius:12px'>"
+            "</p>"
+            f"<p><a href='/split-sheet.png' download><b>Download PNG →</b></a> "
+            f"&middot; <a href='{FB}'>Follow on Facebook</a></p>"
+            "<p class='meta'>Educational only — not financial advice. "
+            "Example numbers; yours will differ.</p></article>",
+            split_url,
+            image=f"{BASE}/split-sheet.png",
+        ),
+        encoding="utf-8",
+    )
 
     # Reel index
     rlines = []
@@ -121,7 +149,7 @@ def main():
 
     sitemap = ["<?xml version='1.0' encoding='UTF-8'?>",
                "<urlset xmlns='http://www.sitemaps.org/schemas/sitemap/0.9'>"]
-    for url in [f"{BASE}/", f"{BASE}/reels.html"] + urls:
+    for url in [f"{BASE}/", f"{BASE}/reels.html", split_url] + urls:
         sitemap.append(f"<url><loc>{E(url)}</loc></url>")
     sitemap.append("</urlset>")
     (DOCS / "sitemap.xml").write_text("\n".join(sitemap) + "\n", encoding="utf-8")

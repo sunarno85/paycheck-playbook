@@ -2,10 +2,20 @@
 
 Ini **cara resmi Meta Graph API** — tidak perlu password Facebook dan tidak perlu login lewat tool saya. Token disimpan lokal di `config.env` di perangkatmu.
 
+> **Jalur tercepat:** jalankan `python tool/token_helper.py`, buka
+> `http://127.0.0.1:8765` di browser HP, lalu ikuti tombolnya.
+> Tempel token **hanya di halaman itu** — jangan pernah kirim token ke chat.
+>
+> **Penting:** token dari Graph API Explorer hanya berlaku ±1–2 jam.
+> Setelah masuk, langsung buka **Access Token Debugger → Extend Access Token**
+> agar berlaku ±60 hari. Page token yang diambil dari user token long-lived
+> ikut panjang (praktis tidak perlu diperpanjang).
+
 ## 1. Buat Meta App
 
 1. Buka https://developers.facebook.com/apps/
 2. **Create App** → pilih tipe **Business** → nama: `Paycheck Lab Bot` → Create.
+   App yang sudah dipakai: **3183018081903193** (Fanpage Automator).
 3. Di App Dashboard → **Settings → Basic**, catat **App ID** dan **App Secret** (rahasia).
 
 ## 2. Dapatkan User Token dengan izin Page
@@ -19,9 +29,16 @@ Ini **cara resmi Meta Graph API** — tidak perlu password Facebook dan tidak pe
    - `pages_show_list`
 5. Klik **Generate Token**, lalu copy token user tersebut.
 
-## 3. Tukar ke long-lived token (opsional tapi disarankan)
+## 3. Perpanjang jadi long-lived token (WAJIB)
 
-Di Termux:
+Cara UI (tanpa App Secret):
+
+1. Buka https://developers.facebook.com/tools/debug/accesstoken/
+2. Tempel user token → **Debug**.
+3. Scroll paling bawah → **Extend Access Token** → copy token baru (±60 hari).
+4. Tempel token baru di `http://127.0.0.1:8765` → **Simpan & aktifkan token**.
+
+Alternatif lewat Termux (butuh App Secret):
 
 ```bash
 curl -s "https://graph.facebook.com/oauth/access_token?grant_type=fb_exchange_token&client_id=APP_ID&client_secret=APP_SECRET&fb_exchange_token=USER_TOKEN"
