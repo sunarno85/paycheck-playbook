@@ -59,25 +59,25 @@
     "id": "B15",
     "title": "Ask for a better rate",
     "message": "One phone call can lower a bill.\n\nTry: 'I've been a customer for a while and I'd like to stay. Could you check if there's a lower rate or retention offer available?'\n\nPolite, specific, one request. Worst case: no.\n\nSave this before your next bill. 👇\n\nFor educational purposes only. Not financial advice.\n\n#MoneyTips #Bills #PersonalFinance #USMoney",
-    "used": false,
-    "scheduled_at": null,
-    "post_id": null
+    "used": true,
+    "scheduled_at": "2026-12-21T09:00:00-05:00",
+    "post_id": "1541228159063639_122106869493566006"
   },
   {
     "id": "B16",
     "title": "Sinking funds",
     "message": "A sinking fund is savings for a known future expense.\n\nExamples: car repair, holiday gifts, annual insurance, school supplies.\n\nPick one. Divide the cost by the months until you need it. Save that amount each payday.\n\nNo surprises = no credit card.\n\nSave this. 👇 What's your next sinking fund?\n\nFor educational purposes only. Not financial advice.\n\n#SavingMoney #Budgeting #PersonalFinance #USMoney",
-    "used": false,
-    "scheduled_at": null,
-    "post_id": null
+    "used": true,
+    "scheduled_at": "2026-12-23T09:00:00-05:00",
+    "post_id": "1541228159063639_122106869517566006"
   },
   {
     "id": "B17",
     "title": "Zero-based budget",
     "message": "Zero-based budget doesn't mean spending everything.\n\nIt means every dollar has a job: needs, wants, savings, debt, giving.\n\nIncome minus outflow equals zero — on paper, not in your checking account.\n\nSave this template idea. 👇 Want a worked example?\n\nFor educational purposes only. Not financial advice.\n\n#ZeroBasedBudget #Budgeting #MoneyTips #USMoney",
-    "used": false,
-    "scheduled_at": null,
-    "post_id": null
+    "used": true,
+    "scheduled_at": "2026-12-25T09:00:00-05:00",
+    "post_id": "1541228159063639_122106869565566006"
   },
   {
     "id": "B18",
