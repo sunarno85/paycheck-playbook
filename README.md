@@ -77,6 +77,7 @@ Postingan dikirim oleh Facebook lewat `scheduled_publish_time` — HP tidak perl
 - `publish-site.yml` — regenerate situs SEO di `docs/` (GitHub Pages): **https://sunarno85.github.io/paycheck-playbook/**
 - Bank berisi **97 konten teks unik** (± 30 minggu pada 3 post/minggu) dan **51 skrip Reel** (R1–R51). Facebook yang mengirim post pada jamnya — HP tidak perlu menyala.
 - `tool/rebuild_schedule.py` merapikan antrean lama: hanya Senin/Rabu/Jumat 09:00 ET yang tersisa, sisanya dikembalikan ke bank sebagai pending.
+- `tool/link_reels.py` menambahkan tautan Reel ke post teks pasangannya (`tool/content/text_reel_links.json`). Target boleh `post_id` Facebook atau id bank (mis. `B27`); URL Reel yang sudah tayang disimpan di `tool/content/reel_urls.json` supaya penautan tidak bergantung pada caption yang bisa diedit. Dijalankan otomatis setelah publish Reel dan setelah auto-schedule.
 - `tool/quality_check.py` menjadi gerbang wajib sebelum build/publish: menolak duplikat, caption tanpa CTA/disclaimer, overlay terpotong, video tanpa audio, dan durasi yang tidak cocok.
 
 Baca **`06_GROWTH_PLAN.md`** untuk rencana discoverability + langkah UI yang tersisa.

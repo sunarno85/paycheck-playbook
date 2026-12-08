@@ -148,7 +148,7 @@ jobs:
           PY
           git config user.name "paycheck-playbook-bot"
           git config user.email "bot@users.noreply.github.com"
-          git add tool/content/reel_state.json
+          git add tool/content/reel_state.json tool/content/reel_urls.json
           if ! git diff --cached --quiet; then
             git commit -m "Daily reel: $CODE"
             git push

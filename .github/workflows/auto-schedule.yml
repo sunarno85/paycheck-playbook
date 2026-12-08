@@ -33,6 +33,13 @@ jobs:
           if not result.get("ok") and "habis" not in result.get("message", ""):
               sys.exit(1)
           PY
+      # Tambahkan tautan Reel ke post yang baru dijadwalkan (bila Reel sudah tayang).
+      - name: Tautkan Reel ke post teks
+        continue-on-error: true
+        env:
+          PAGE_ID: ${{ secrets.PAGE_ID }}
+          PAGE_ACCESS_TOKEN: ${{ secrets.PAGE_ACCESS_TOKEN }}
+        run: python tool/link_reels.py
       - name: Simpan status bank
         run: |
           git config user.name "paycheck-playbook-bot"
