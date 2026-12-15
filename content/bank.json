@@ -83,25 +83,25 @@
     "id": "B18",
     "title": "Cash envelope idea",
     "message": "If you overspend in one category, try envelopes.\n\nSet a monthly amount for groceries, gas, and eating out. When the envelope is empty, you're done for the month.\n\nDigital version: separate savings accounts or a notes app with running totals.\n\nSave this. 👇 Which category needs an envelope?\n\nFor educational purposes only. Not financial advice.\n\n#CashEnvelope #Budgeting #SavingMoney #USMoney",
-    "used": false,
-    "scheduled_at": null,
-    "post_id": null
+    "used": true,
+    "scheduled_at": "2026-12-28T09:00:00-05:00",
+    "post_id": "1541228159063639_122110814871566006"
   },
   {
     "id": "B19",
     "title": "Automate the boring part",
     "message": "Willpower is unreliable. Automation isn't.\n\nSet up on payday:\n• auto-transfer to savings\n• autopay for minimums\n• auto-invest if that's your goal\n\nThen check in once a month instead of deciding every day.\n\nSave this. 👇 What would you automate first?\n\nFor educational purposes only. Not financial advice.\n\n#PersonalFinance #SavingMoney #Paycheck #USMoney",
-    "used": false,
-    "scheduled_at": null,
-    "post_id": null
+    "used": true,
+    "scheduled_at": "2026-12-30T09:00:00-05:00",
+    "post_id": "1541228159063639_122110814907566006"
   },
   {
     "id": "B20",
     "title": "Audit subscriptions again",
     "message": "Do this every 30 days, not once a year.\n\nOpen your last card statement. Circle every recurring charge. Ask three questions:\n• Did I use it this month?\n• Would I miss it?\n• Is there a cheaper plan?\n\nCancel one thing today.\n\nComment 'AUDIT' if you found one. 👇\n\nFor educational purposes only. Not financial advice.\n\n#Subscriptions #Budgeting #SavingMoney #USMoney",
-    "used": false,
-    "scheduled_at": null,
-    "post_id": null
+    "used": true,
+    "scheduled_at": "2027-01-01T09:00:00-05:00",
+    "post_id": "1541228159063639_122110814955566006"
   },
   {
     "id": "B21",
