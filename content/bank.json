@@ -107,25 +107,25 @@
     "id": "B21",
     "title": "Autopay safety net",
     "message": "Autopay prevents late fees — but it needs a safety net.\n\nKeep a minimum balance in checking, link a backup account, and turn on low-balance alerts.\n\nThen check statements once a month anyway.\n\nSave this. 👇 Do you use autopay?\n\nFor educational purposes only. Not financial advice.\n\n#Banking #CreditScore #PersonalFinance #USMoney",
-    "used": false,
-    "scheduled_at": null,
-    "post_id": null
+    "used": true,
+    "scheduled_at": "2027-01-04T09:00:00-05:00",
+    "post_id": "1541228159063639_122113167711566006"
   },
   {
     "id": "B22",
     "title": "Ask for a raise",
     "message": "Prepare before you ask.\n\nWrite down:\n• what you delivered in the last 6–12 months\n• numbers, not adjectives\n• the market rate for your role\n• a specific amount\n\nThen request a meeting. Practice the 30-second version out loud.\n\nSave this. 👇 Want the exact script?\n\nFor educational purposes only. Not financial advice.\n\n#Career #Paycheck #PersonalFinance #USMoney",
-    "used": false,
-    "scheduled_at": null,
-    "post_id": null
+    "used": true,
+    "scheduled_at": "2027-01-06T09:00:00-05:00",
+    "post_id": "1541228159063639_122113167741566006"
   },
   {
     "id": "B23",
     "title": "Side income sanity check",
     "message": "Before starting a side hustle, check three things:\n\n1. Do you have time after sleep and a real day job?\n2. What are the startup costs?\n3. Does it conflict with your main job's policy?\n\nBoring questions first. Fun part later.\n\nSave this. 👇 What side income are you considering?\n\nFor educational purposes only. Not financial advice.\n\n#SideHustle #MoneyTips #PersonalFinance #USMoney",
-    "used": false,
-    "scheduled_at": null,
-    "post_id": null
+    "used": true,
+    "scheduled_at": "2027-01-08T09:00:00-05:00",
+    "post_id": "1541228159063639_122113167789566006"
   },
   {
     "id": "B24",
