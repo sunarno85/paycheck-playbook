@@ -131,25 +131,25 @@
     "id": "B24",
     "title": "The sales tax surprise",
     "message": "A $500 purchase isn't $500 at checkout.\n\nSales tax varies by state and city. Online orders may collect it too.\n\nBefore a big purchase, check the final total — not the sticker price.\n\nSave this before your next cart. 👇\n\nFor educational purposes only. Not financial advice.\n\n#Shopping #Budgeting #MoneyTips #USMoney",
-    "used": false,
-    "scheduled_at": null,
-    "post_id": null
+    "used": true,
+    "scheduled_at": "2027-01-11T09:00:00-05:00",
+    "post_id": "1541228159063639_122115550875566006"
   },
   {
     "id": "B25",
     "title": "BNPL reality check",
     "message": "'Pay in 4' is still debt.\n\nIt can be useful for a planned purchase you can already afford. It becomes a problem when it covers a gap in your budget.\n\nBefore you click: is the money already in your account?\n\nSave this. 👇 Have you used BNPL?\n\nFor educational purposes only. Not financial advice.\n\n#BNPL #Debt #PersonalFinance #USMoney",
-    "used": false,
-    "scheduled_at": null,
-    "post_id": null
+    "used": true,
+    "scheduled_at": "2027-01-13T09:00:00-05:00",
+    "post_id": "1541228159063639_122115550899566006"
   },
   {
     "id": "B26",
     "title": "Insurance checkup",
     "message": "Once a year, check:\n• health plan network and deductible\n• auto coverage limits\n• renters/home policy\n• beneficiaries\n\nA 30-minute review can prevent a five-figure surprise.\n\nSave this reminder. 👇 When did you last review yours?\n\nFor educational purposes only. Not financial advice.\n\n#Insurance #PersonalFinance #MoneyTips #USMoney",
-    "used": false,
-    "scheduled_at": null,
-    "post_id": null
+    "used": true,
+    "scheduled_at": "2027-01-15T09:00:00-05:00",
+    "post_id": "1541228159063639_122115550929566006"
   },
   {
     "id": "B27",
